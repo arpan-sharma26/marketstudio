@@ -14,11 +14,17 @@ PAGES = [
   dict(
     slug="calgary-digital-marketing-agency",
     nav="Calgary marketing agency",
-    title="Digital Marketing Agency in Calgary | Market Studio",
-    desc="Market Studio is a Calgary digital marketing agency for small and growing businesses: Google and Meta ads, SEO, social media, websites and AI automation, run by one team.",
+    title="Marketing Agency in Calgary, AB | Market Studio",
+    desc="Looking for marketing in Calgary? Market Studio is a local Calgary marketing agency on 16 Ave NW: Google and Meta ads, local SEO, social media, websites and AI automation.",
     eyebrow="Calgary, Alberta",
-    h1="Digital marketing agency in Calgary",
-    lede="We are a Calgary marketing agency on 16 Ave NW. We plan and run ads, SEO, social media, websites and automation for local businesses, with one team and one monthly report.",
+    h1="Marketing agency in Calgary",
+    lede="Market Studio is a Calgary marketing agency on 16 Ave NW. We plan and run digital marketing for local businesses: ads, SEO, social media, websites and automation, with one team and one monthly report.",
+    local_h2="Local marketing for Calgary businesses",
+    local_paras=[
+      "Calgary customers search, scroll and ask AI tools before they call. We make sure your business shows up in each of those places: in the Google Maps results, in search, on Instagram and Facebook, and in the answers AI tools give.",
+      "Because we are based in Calgary, we know the city's neighbourhoods and the towns around it. We can target ads by community or postal code, write pages for the areas you serve, and meet you in person when it helps.",
+    ],
+    areas=["Calgary NW", "Calgary NE", "Calgary SW", "Calgary SE", "Downtown and the Beltline", "Airdrie", "Cochrane", "Chestermere", "Okotoks", "Strathmore", "High River", "Canmore"],
     service_type="Digital marketing",
     area="Calgary",
     form="Not sure yet",
@@ -37,6 +43,7 @@ PAGES = [
          "Professional services such as accountants, realtors and consultants",
          "New businesses getting ready to launch"],
     faqs=[
+      ("Is Market Studio a local marketing agency in Calgary?", "Yes. Our office is in Calgary and we work with Calgary businesses every day, in person or online."),
       ("Where is your Calgary office?", "Our office is at Suite 207 - 918 16 Ave NW, Calgary, AB T2M 0K3. We meet in person in Calgary or online, whichever suits you."),
       ("Do you only work with Calgary businesses?", "No. Calgary is our home base, and we work with businesses across Alberta and the rest of Canada."),
       ("How much does a Calgary marketing agency cost?", "It depends on the channels and ad budget. After a free audit we send a written plan with the scope and monthly fee before anything starts."),
@@ -365,7 +372,7 @@ def schema(p):
       {"@type": "Service", "@id": url + "#service", "name": p["h1"], "serviceType": p["service_type"],
        "description": p["desc"], "url": url,
        "provider": {"@id": SITE + "/#business"},
-       "areaServed": [area] if p["area"] == "Canada" else [area, {"@type": "Country", "name": "Canada"}],
+       "areaServed": [area] if p["area"] == "Canada" else [area] + [{"@type": "City", "name": a} for a in p.get("areas", []) if not a.startswith(("Calgary", "Downtown"))] + [{"@type": "Country", "name": "Canada"}],
        "hasOfferCatalog": {"@type": "OfferCatalog", "name": p["h1"],
                            "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": t, "description": d}} for t, d in p["included"]]}},
       {"@type": "ProfessionalService", "@id": SITE + "/#business", "name": "Market Studio", "url": SITE + "/",
@@ -380,6 +387,28 @@ def schema(p):
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p["faqs"]]},
     ]
     return json.dumps({"@context": "https://schema.org", "@graph": graph}, indent=1, ensure_ascii=False)
+
+
+def local_section(p):
+    if not p.get("local_h2"):
+        return ""
+    paras = "\n".join(f"        <p>{e(x)}</p>" for x in p["local_paras"])
+    areas = "".join(f"<li>{e(a)}</li>" for a in p["areas"])
+    return f"""  <section class="section section-mist section-tight local">
+    <div class="wrap fit-inner">
+      <div class="section-head">
+        <p class="eyebrow">Marketing in Calgary</p>
+        <h2>{e(p['local_h2'])}<span class="sq" aria-hidden="true"></span></h2>
+      </div>
+      <div class="local-body">
+{paras}
+        <p class="local-k">Areas we serve</p>
+        <ul class="tags areas">{areas}</ul>
+        <p class="local-visit"><a href="https://www.google.com/maps/search/?api=1&amp;query=Suite+207+918+16+Ave+NW+Calgary+AB+T2M+0K3" target="_blank" rel="noopener">Suite 207 - 918 16 Ave NW, Calgary, AB T2M 0K3</a> · <a href="tel:+16473131074">(647) 313-1074</a></p>
+      </div>
+    </div>
+  </section>
+"""
 
 
 def page(p):
@@ -430,7 +459,7 @@ def page(p):
     </div>
   </section>
 
-  <section class="section section-tight">
+{local_section(p)}  <section class="section section-tight">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">What's included</p>
