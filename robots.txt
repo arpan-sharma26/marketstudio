@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /tools/
+
+# AI crawlers are welcome. Summary for AI tools: /llms.txt
+
+Sitemap: https://www.marketstudio.ca/sitemap.xml

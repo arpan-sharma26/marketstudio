@@ -1,0 +1,523 @@
+#!/usr/bin/env python3
+"""Builds the service and location landing pages for marketstudio.ca.
+
+Run from the repo root:  python3 tools/build_pages.py
+Each page is written to /<slug>/index.html so it gets a clean URL on GitHub Pages.
+Edit the PAGES list below, then re-run. sitemap.xml is rebuilt too.
+"""
+import html, json, os, datetime
+
+SITE = "https://www.marketstudio.ca"
+TODAY = datetime.date.today().isoformat()
+
+PAGES = [
+  dict(
+    slug="calgary-digital-marketing-agency",
+    nav="Calgary marketing agency",
+    title="Digital Marketing Agency in Calgary | Market Studio",
+    desc="Market Studio is a Calgary digital marketing agency for small and growing businesses: Google and Meta ads, SEO, social media, websites and AI automation, run by one team.",
+    eyebrow="Calgary, Alberta",
+    h1="Digital marketing agency in Calgary",
+    lede="We are a Calgary marketing agency on 16 Ave NW. We plan and run ads, SEO, social media, websites and automation for local businesses, with one team and one monthly report.",
+    service_type="Digital marketing",
+    area="Calgary",
+    form="Not sure yet",
+    included=[
+      ("Google Ads and Meta Ads", "Search, Facebook and Instagram campaigns aimed at people in Calgary and the areas you serve."),
+      ("Local SEO", "Pages, Google Business Profile and listings set up to show for Calgary searches and on Google Maps."),
+      ("Social media", "A steady posting plan, Reels and community replies for your Instagram and Facebook."),
+      ("Websites and landing pages", "Fast pages that explain what you do and make it easy to call, book or request a quote."),
+      ("AI search", "Making your business easy for ChatGPT, Gemini and Google's AI Overviews to describe and recommend."),
+      ("Tracking and reporting", "Calls, forms and bookings tracked by channel, with a plain monthly report."),
+    ],
+    h2_fit="Who we work with in Calgary",
+    fit=["Trades and home services across the city and nearby towns such as Airdrie, Cochrane, Chestermere and Okotoks",
+         "Clinics, studios, salons and wellness businesses",
+         "Restaurants, cafes and local retailers",
+         "Professional services such as accountants, realtors and consultants",
+         "New businesses getting ready to launch"],
+    faqs=[
+      ("Where is your Calgary office?", "Our office is at Suite 207 - 918 16 Ave NW, Calgary, AB T2M 0K3. We meet in person in Calgary or online, whichever suits you."),
+      ("Do you only work with Calgary businesses?", "No. Calgary is our home base, and we work with businesses across Alberta and the rest of Canada."),
+      ("How much does a Calgary marketing agency cost?", "It depends on the channels and ad budget. After a free audit we send a written plan with the scope and monthly fee before anything starts."),
+      ("Can you work with our existing website or ad accounts?", "Yes. We review what you already have first and keep whatever is working."),
+    ],
+    related=["meta-ads-agency", "google-ads-agency", "seo-calgary", "web-design-calgary"],
+  ),
+  dict(
+    slug="meta-ads-agency",
+    nav="Meta Ads",
+    title="Meta Ads Agency Calgary & Canada | Facebook & Instagram Ads",
+    desc="Facebook and Instagram ads management for Canadian businesses. Market Studio plans, builds, tracks and tunes Meta Ads campaigns from our Calgary office.",
+    eyebrow="Paid advertising",
+    h1="Meta Ads agency for Facebook and Instagram",
+    lede="We run Facebook and Instagram ads for businesses in Calgary and across Canada. Clear targeting, creative made for each placement, and tracking that shows what each lead cost.",
+    service_type="Meta Ads management",
+    area="Canada",
+    form="Paid Advertising",
+    included=[
+      ("Account and pixel setup", "Business Manager, Meta Pixel and Conversions API set up so results are measured properly."),
+      ("Audience planning", "Local radius, interest and lookalike audiences built around your best customers."),
+      ("Ad creative", "Static ads, carousels and short Reels made for Feed, Stories and Reels placements."),
+      ("Lead forms and landing pages", "Instant forms or landing pages, connected to your inbox or CRM."),
+      ("Testing and optimization", "Ongoing tests of offers, creative and audiences, with budget moved to what works."),
+      ("Monthly reporting", "Spend, leads, cost per lead and what we are changing next."),
+    ],
+    h2_fit="A good fit if you",
+    fit=["Want more leads, bookings or sales from Facebook and Instagram",
+         "Have tried boosting posts and want a proper campaign structure",
+         "Need ads and organic social to share one plan",
+         "Want to know exactly what each lead costs"],
+    faqs=[
+      ("What is the difference between boosting a post and running Meta Ads?", "Boosting promotes one post with limited options. Ads Manager campaigns give you full control over the goal, audience, placements, creative tests and tracking."),
+      ("How much should we spend on Meta Ads?", "It depends on your market and goal. We suggest a starting budget in your plan and adjust it once we see real cost per lead."),
+      ("Do you make the ad creative?", "Yes. Our team designs the images and edits the short videos, or works with footage and photos you already have."),
+      ("Can you run Meta Ads outside Alberta?", "Yes. We run campaigns for businesses anywhere in Canada, targeted to the cities and regions you serve."),
+    ],
+    related=["google-ads-agency", "social-media-marketing", "calgary-digital-marketing-agency", "ai-automation-agency"],
+  ),
+  dict(
+    slug="google-ads-agency",
+    nav="Google Ads",
+    title="Google Ads Agency in Calgary & Canada | PPC Management",
+    desc="Google Ads and YouTube Ads management for Canadian businesses. Search, Performance Max and local campaigns with call and form tracking, run from Calgary.",
+    eyebrow="Paid advertising",
+    h1="Google Ads management in Calgary and across Canada",
+    lede="We set up and run Google Ads for businesses that want calls and quote requests from people already searching for them. Every campaign is tracked from click to lead.",
+    service_type="Google Ads management",
+    area="Canada",
+    form="Paid Advertising",
+    included=[
+      ("Keyword research", "The searches your customers type, plus the ones to exclude so budget is not wasted."),
+      ("Search and local campaigns", "Search, call and Performance Max campaigns aimed at the areas you serve."),
+      ("YouTube Ads", "Short video ads to reach people in your area before they start searching."),
+      ("Ad copy and extensions", "Clear ads with call, location and sitelink assets."),
+      ("Conversion tracking", "Calls, forms and bookings tracked in Google Ads and Google Analytics 4."),
+      ("Ongoing management", "Search term reviews, bid and budget changes, and a monthly report."),
+    ],
+    h2_fit="A good fit if you",
+    fit=["Sell a service people search for, such as repairs, clinics or legal help",
+         "Want calls and quote requests rather than likes",
+         "Have run Google Ads before without clear tracking",
+         "Want ads and SEO planned together"],
+    faqs=[
+      ("How fast do Google Ads bring leads?", "Ads can start showing within a day or two of approval. The first weeks are used to learn which searches turn into leads, then we cut what does not."),
+      ("Do you need access to our existing Google Ads account?", "If you have one, yes. We review its history first and keep what works. You always own the account."),
+      ("Should we use Google Ads or SEO?", "Ads bring traffic quickly while SEO builds over months. Many businesses use both, and we plan them so they support each other."),
+    ],
+    related=["meta-ads-agency", "seo-calgary", "web-design-calgary", "calgary-digital-marketing-agency"],
+  ),
+  dict(
+    slug="seo-calgary",
+    nav="SEO",
+    title="SEO Company in Calgary | Local SEO & Google Business Profile",
+    desc="Local SEO in Calgary and SEO for businesses across Canada: Google Business Profile, on-page and technical SEO, local listings and reviews, with monthly reporting.",
+    eyebrow="Search engine optimization",
+    h1="SEO and local SEO in Calgary",
+    lede="We help Calgary and Canadian businesses show up when customers search on Google and Google Maps. The work covers your website, your Google Business Profile and your listings across the web.",
+    service_type="Search engine optimization",
+    area="Calgary",
+    form="SEO",
+    included=[
+      ("SEO audit", "A review of your site, rankings and competitors, with a short list of what to fix first."),
+      ("Google Business Profile", "Categories, services, photos, posts and Q&A set up for local searches and Maps."),
+      ("On-page SEO", "Titles, headings, page copy and internal links written around real searches."),
+      ("Technical SEO", "Speed, mobile, indexing, sitemaps and schema markup."),
+      ("Local listings and reviews", "Consistent name, address and phone across directories, and a simple review process."),
+      ("Reporting", "Rankings, search traffic and calls from search, reported each month."),
+    ],
+    h2_fit="A good fit if you",
+    fit=["Serve customers in Calgary or a set of nearby towns",
+         "Do not appear in the Google Maps results for your main service",
+         "Have a website that gets few calls or forms from search",
+         "Want steady leads without paying for every click"],
+    faqs=[
+      ("How long does SEO take in Calgary?", "Most businesses see early movement within three to six months. It depends on your competition, your website and how established your business is online."),
+      ("Can you guarantee first page rankings?", "No. No one can honestly guarantee a ranking. We focus on what Google rewards and show you the progress every month."),
+      ("What is local SEO?", "Local SEO is the work of showing up for searches with local intent, such as \"plumber near me\" or \"physio in Calgary\", including the Google Maps results."),
+      ("Do you do SEO outside Calgary?", "Yes. We work on SEO for businesses across Canada, for both local and national searches."),
+    ],
+    related=["ai-search-optimization", "google-ads-agency", "web-design-calgary", "calgary-digital-marketing-agency"],
+  ),
+  dict(
+    slug="ai-search-optimization",
+    nav="AI search (GEO & AEO)",
+    title="GEO & AEO Agency in Canada | AI Search Optimization",
+    desc="Generative engine optimization (GEO) and answer engine optimization (AEO) for Canadian businesses. Get found and recommended by ChatGPT, Gemini, Perplexity and AI Overviews.",
+    eyebrow="AI search optimization",
+    h1="GEO and AEO agency for Canadian businesses",
+    lede="More people now ask ChatGPT, Gemini, Perplexity and Google's AI Overviews who to hire. We make your business easy for these tools to find, understand and recommend.",
+    service_type="Generative engine optimization",
+    area="Canada",
+    form="AI Search (GEO & AEO)",
+    included=[
+      ("AI visibility audit", "How ChatGPT, Gemini, Perplexity and AI Overviews describe you today, and which competitors they suggest."),
+      ("Generative engine optimization (GEO)", "Clear, well-structured pages and consistent business details that AI tools can cite."),
+      ("Answer engine optimization (AEO)", "Direct answers to your customers' real questions, written to be quoted."),
+      ("Schema markup", "Organization, local business, service and FAQ structured data on your site."),
+      ("Mentions and listings", "Accurate profiles on the directories, review sites and sources AI tools read."),
+      ("Monthly AI visibility check", "We re-run a set of prompts each month and show you what changed."),
+    ],
+    h2_fit="A good fit if you",
+    fit=["Want to be the business AI tools suggest in your category",
+         "Already invest in SEO and want it to carry over to AI answers",
+         "Find that AI tools describe your business wrongly or not at all",
+         "Sell to people who research before they buy"],
+    faqs=[
+      ("What is GEO?", "Generative engine optimization (GEO) is the work of making your business easy for AI tools like ChatGPT, Gemini and Perplexity to find, trust and mention when people ask for recommendations."),
+      ("What is AEO?", "Answer engine optimization (AEO) focuses on giving clear, direct answers that search engines, AI Overviews and voice assistants can show on their own."),
+      ("Is GEO different from SEO?", "They overlap. SEO helps your pages rank in search results. GEO helps AI tools understand and cite your business. Good SEO is the base for both."),
+      ("Can you guarantee we will appear in ChatGPT?", "No. AI answers change often and no one can guarantee a placement. We work on the signals these tools rely on and track the results every month."),
+    ],
+    related=["seo-calgary", "ai-automation-agency", "web-design-calgary", "calgary-digital-marketing-agency"],
+  ),
+  dict(
+    slug="social-media-marketing",
+    nav="Social media",
+    title="Social Media Marketing Agency in Calgary | Market Studio",
+    desc="Social media management for Calgary and Canadian businesses: content calendars, Reels, graphics and community management for Instagram, Facebook and more.",
+    eyebrow="Social media",
+    h1="Social media marketing agency in Calgary",
+    lede="We plan, create and post content for your Instagram, Facebook and other channels, so your business shows up consistently without taking over your week.",
+    service_type="Social media management",
+    area="Canada",
+    form="Social Media",
+    included=[
+      ("Content calendar", "A monthly plan of posts, Reels and Stories, approved by you before anything goes live."),
+      ("Reels and short video", "Filming guidance, editing, captions and on-brand graphics."),
+      ("Graphics and carousels", "Posts designed to match your brand and stop the scroll."),
+      ("Community management", "Replies to comments and messages, so no lead is left waiting."),
+      ("Profile setup", "Bios, highlights, links and contact details set up to convert visitors."),
+      ("Reporting", "Reach, engagement, followers and leads from social, each month."),
+    ],
+    h2_fit="A good fit if you",
+    fit=["Post when you can, but not on a regular schedule",
+         "Want your social channels to bring in enquiries, not just likes",
+         "Plan to run ads and need organic content to support them",
+         "Would rather approve content than make it"],
+    faqs=[
+      ("Which platforms do you manage?", "Mostly Instagram and Facebook, plus YouTube, LinkedIn, TikTok and Google Business Profile posts where they suit your customers."),
+      ("Do we have to film content ourselves?", "Not always. We can work with photos and clips you send, guide you on quick filming, or create graphic and motion content."),
+      ("How many posts do we get each month?", "It depends on the plan. We agree the number of posts, Reels and Stories in your proposal."),
+    ],
+    related=["meta-ads-agency", "calgary-digital-marketing-agency", "ai-automation-agency", "web-design-calgary"],
+  ),
+  dict(
+    slug="web-design-calgary",
+    nav="Web design",
+    title="Web Design in Calgary | Small Business Websites | Market Studio",
+    desc="Website design and landing pages for Calgary and Canadian small businesses. Fast, mobile-friendly sites built for SEO and conversions, with tracking set up.",
+    eyebrow="Web development",
+    h1="Web design and landing pages in Calgary",
+    lede="We design and build fast, mobile-friendly websites and landing pages for small businesses. Each one is built for search and for turning visitors into calls, bookings and quote requests.",
+    service_type="Web design",
+    area="Calgary",
+    form="Web Development",
+    included=[
+      ("Website design and build", "A clean site that explains what you do, who it is for and how to get in touch."),
+      ("Landing pages", "Focused pages for ads and offers, built and tested to convert."),
+      ("SEO-ready structure", "Page titles, headings, schema, sitemap and fast load times from day one."),
+      ("Copywriting", "Short, clear copy written around your services and your customers' questions."),
+      ("Forms, booking and tracking", "Contact forms, booking tools and conversion tracking connected."),
+      ("Care after launch", "Updates, new pages and conversion improvements as you grow."),
+    ],
+    h2_fit="A good fit if you",
+    fit=["Have no website, or one that looks out of date",
+         "Get traffic but few enquiries",
+         "Need landing pages for Google or Meta ad campaigns",
+         "Want a site that is easy to keep updated"],
+    faqs=[
+      ("How long does a small business website take?", "Most small business sites take a few weeks, depending on the number of pages and how quickly content is approved."),
+      ("Will my website be built for SEO?", "Yes. Every site includes SEO-ready structure, fast load times, schema markup and a sitemap."),
+      ("Do you work with businesses outside Calgary?", "Yes. We build websites for businesses across Canada, and the whole process can happen online."),
+    ],
+    related=["seo-calgary", "google-ads-agency", "ai-search-optimization", "calgary-digital-marketing-agency"],
+  ),
+  dict(
+    slug="ai-automation-agency",
+    nav="AI & automation",
+    title="AI Marketing & Automation Agency in Canada | Market Studio",
+    desc="AI chatbots, AI agents and CRM automation for Canadian small businesses. Answer leads instantly, follow up automatically and get practical AI training for your team.",
+    eyebrow="AI and automation",
+    h1="AI marketing and automation for Canadian businesses",
+    lede="We set up AI chatbots, follow-up automation and CRM workflows so leads get a fast reply and your team spends less time on busywork. We also train your team to use AI in their marketing.",
+    service_type="Marketing automation",
+    area="Canada",
+    form="AI & Automation",
+    included=[
+      ("AI chat and lead replies", "Website and social chat that answers common questions and books calls."),
+      ("CRM automation", "New leads routed, tagged and followed up automatically."),
+      ("Email and SMS follow-up", "Sequences that bring leads back and remind customers to book again."),
+      ("Review requests", "Automatic review requests after each job or visit."),
+      ("AI strategy", "A practical plan for where AI helps your marketing and where it does not."),
+      ("Team training", "Hands-on sessions so your team can use AI tools safely and well."),
+    ],
+    h2_fit="A good fit if you",
+    fit=["Miss leads because replies take hours or days",
+         "Copy and paste leads between tools by hand",
+         "Want to use AI in your marketing but are not sure where to start",
+         "Need follow-up that runs even when the team is busy"],
+    faqs=[
+      ("What can an AI chatbot do for a small business?", "It can answer common questions, collect contact details and book calls at any hour, then pass the conversation to your team."),
+      ("Which CRM do you work with?", "We work with the CRM you already use where possible, or recommend a simple one that fits your size."),
+      ("Is our customer data safe?", "We set up tools with access limited to your team and follow Canadian privacy rules. See our privacy policy for details."),
+    ],
+    related=["ai-search-optimization", "meta-ads-agency", "social-media-marketing", "calgary-digital-marketing-agency"],
+  ),
+]
+
+BY_SLUG = {p["slug"]: p for p in PAGES}
+FORM_OPTIONS = ["Not sure yet", "Paid Advertising", "Social Media", "SEO", "AI Search (GEO & AEO)", "Content Creation",
+                "Branding", "Web Development", "Email & SMS Marketing", "AI & Automation", "Reviews & Reputation",
+                "AI Strategy & Training", "Analytics"]
+
+e = lambda s: html.escape(s, quote=True)
+
+HEAD_COMMON = """<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAFBFB">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/favicon/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/style.css">"""
+
+
+def header():
+    return """<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="/" class="brand" aria-label="Market Studio home"><img src="/assets/brand/market-studio-logo-color.svg" alt="market studio." width="230" height="28"></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/#services">Services</a>
+      <a href="/ai-search-optimization/">AI search</a>
+      <a href="/calgary-digital-marketing-agency/">Calgary</a>
+      <a href="/#process">How we work</a>
+      <a href="#contact" class="btn btn-small">Book a free audit</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span><span></span></button>
+  </div>
+</header>"""
+
+
+def footer_services(current=None):
+    links = []
+    for p in PAGES:
+        cur = ' aria-current="page"' if p["slug"] == current else ""
+        links.append(f'<a href="/{p["slug"]}/"{cur}>{e(p["nav"])}</a>')
+    return '<nav class="footer-services" aria-label="Services">\n      ' + "".join(links) + "\n    </nav>"
+
+
+def footer(current=None):
+    return f"""<footer class="footer">
+  <div class="wrap footer-inner">
+    <img src="/assets/brand/market-studio-logo-white.svg" alt="market studio." class="footer-logo" width="214" height="26" loading="lazy">
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="/#services">Services</a><a href="/#ai-search">AI search</a><a href="/#why">Why us</a><a href="/#who">Who we help</a><a href="/#process">How we work</a><a href="/#faq">FAQ</a><a href="#contact">Contact</a><a href="/privacy.html">Privacy</a>
+    </nav>
+    <a class="social" href="https://www.instagram.com/marketstudiogroup/" target="_blank" rel="noopener" aria-label="Market Studio on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@marketstudiogroup</a>
+    {footer_services(current)}
+    <address class="footer-address">Market Studio · Suite 207 - 918 16 Ave NW, Calgary, AB T2M 0K3 · <a href="tel:+16473131074">(647) 313-1074</a></address>
+    <p class="copy">© <span id="year">2026</span> Market Studio. All rights reserved.</p>
+  </div>
+</footer>"""
+
+
+def contact(selected, heading):
+    opts = "".join(f'<option{" selected" if o == selected else ""}>{e(o)}</option>' for o in FORM_OPTIONS)
+    return f"""<section class="section contact on-navy" id="contact">
+    <div class="wrap contact-inner">
+      <div class="contact-copy">
+        <p class="eyebrow">Let's talk</p>
+        <h2>{e(heading)}<span class="sq" aria-hidden="true"></span></h2>
+        <p>Tell us about your business and goals. We'll reply with where you're losing leads and what we'd do first.</p>
+        <dl class="contact-list">
+          <div><dt>Email</dt><dd><a href="mailto:hello.marketstudio@gmail.com">hello.marketstudio@gmail.com</a></dd></div>
+          <div><dt>Phone</dt><dd><a href="tel:+16473131074">(647) 313-1074</a></dd></div>
+          <div><dt>Address</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Suite+207+918+16+Ave+NW+Calgary+AB+T2M+0K3" target="_blank" rel="noopener">Suite 207 - 918 16 Ave NW<br>Calgary, AB T2M 0K3</a></dd></div>
+        </dl>
+      </div>
+      <form class="form" id="contactForm" novalidate>
+        <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" required autocomplete="name"></div>
+        <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
+        <div class="field"><label for="f-phone">Phone <span class="opt">(optional)</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+        <div class="field"><label for="f-biz">Business name</label><input id="f-biz" name="business" autocomplete="organization"></div>
+        <div class="field field-wide">
+          <label for="f-service">What do you need help with?</label>
+          <select id="f-service" name="service">{opts}</select>
+        </div>
+        <div class="field field-wide"><label for="f-msg">Tell us about your goals</label><textarea id="f-msg" name="message" rows="4"></textarea></div>
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn btn-full" type="submit" id="formBtn">Request my free audit</button>
+        <p class="form-note" id="formNote" role="status">We usually reply within one business day.</p>
+      </form>
+    </div>
+  </section>"""
+
+
+def schema(p):
+    url = f"{SITE}/{p['slug']}/"
+    area = ({"@type": "City", "name": "Calgary", "containedInPlace": {"@type": "AdministrativeArea", "name": "Alberta"}}
+            if p["area"] == "Calgary" else {"@type": "Country", "name": "Canada"})
+    graph = [
+      {"@type": "Service", "@id": url + "#service", "name": p["h1"], "serviceType": p["service_type"],
+       "description": p["desc"], "url": url,
+       "provider": {"@id": SITE + "/#business"},
+       "areaServed": [area] if p["area"] == "Canada" else [area, {"@type": "Country", "name": "Canada"}],
+       "hasOfferCatalog": {"@type": "OfferCatalog", "name": p["h1"],
+                           "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": t, "description": d}} for t, d in p["included"]]}},
+      {"@type": "ProfessionalService", "@id": SITE + "/#business", "name": "Market Studio", "url": SITE + "/",
+       "telephone": "+1-647-313-1074", "email": "hello.marketstudio@gmail.com",
+       "image": SITE + "/assets/brand/og-image.png",
+       "address": {"@type": "PostalAddress", "streetAddress": "Suite 207, 918 16 Ave NW", "addressLocality": "Calgary",
+                   "addressRegion": "AB", "postalCode": "T2M 0K3", "addressCountry": "CA"}},
+      {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+        {"@type": "ListItem", "position": 2, "name": p["nav"], "item": url}]},
+      {"@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p["faqs"]]},
+    ]
+    return json.dumps({"@context": "https://schema.org", "@graph": graph}, indent=1, ensure_ascii=False)
+
+
+def page(p):
+    url = f"{SITE}/{p['slug']}/"
+    inc = "\n".join(f"""        <li class="inc"><h3>{e(t)}</h3><p>{e(d)}</p></li>""" for t, d in p["included"])
+    fit = "\n".join(f"          <li>{e(f)}</li>" for f in p["fit"])
+    faqs = "\n".join(f"""        <details class="faq-item">
+          <summary>{e(q)}</summary>
+          <p>{e(a)}</p>
+        </details>""" for q, a in p["faqs"])
+    rel = "\n".join(f"""        <a class="rel" href="/{r}/"><span class="rel-k">{e(BY_SLUG[r]['eyebrow'])}</span><span class="rel-t">{e(BY_SLUG[r]['h1'])}</span></a>""" for r in p["related"])
+    return f"""<!doctype html>
+<html lang="en-CA">
+<head>
+{HEAD_COMMON}
+<title>{e(p['title'])}</title>
+<meta name="description" content="{e(p['desc'])}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Market Studio">
+<meta property="og:locale" content="en_CA">
+<meta property="og:title" content="{e(p['title'])}">
+<meta property="og:description" content="{e(p['desc'])}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE}/assets/brand/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{schema(p)}
+</script>
+</head>
+<body>
+
+{header()}
+
+<main id="top">
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">{e(p['nav'])}</span></nav>
+      <p class="eyebrow">{e(p['eyebrow'])}</p>
+      <h1>{e(p['h1'])}<span class="sq" aria-hidden="true"></span></h1>
+      <p class="lede">{e(p['lede'])}</p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn">Book a free marketing audit</a>
+        <a href="tel:+16473131074" class="btn btn-ghost">Call (647) 313-1074</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">What's included</p>
+        <h2>What we do for you<span class="sq" aria-hidden="true"></span></h2>
+      </div>
+      <ul class="incs">
+{inc}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section-mist section-tight">
+    <div class="wrap fit-inner">
+      <div class="section-head">
+        <p class="eyebrow">Fit</p>
+        <h2>{e(p['h2_fit'])}<span class="sq" aria-hidden="true"></span></h2>
+      </div>
+      <div>
+        <ul class="fit">
+{fit}
+        </ul>
+        <p class="fit-note">Based in Calgary at Suite 207 - 918 16 Ave NW, working with businesses across Canada.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">How we work</p>
+        <h2>From first call to steady growth<span class="sq" aria-hidden="true"></span></h2>
+      </div>
+      <ol class="steps">
+        <li><span class="step-n">01</span><h3>Audit</h3><p>We review what you have today and find the quickest wins.</p></li>
+        <li><span class="step-n">02</span><h3>Plan</h3><p>A written plan with scope, budget and what success looks like.</p></li>
+        <li><span class="step-n">03</span><h3>Launch</h3><p>We build everything and set up tracking before spend starts.</p></li>
+        <li><span class="step-n">04</span><h3>Optimize</h3><p>Monthly reports and steady changes toward what works.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section-mist section-tight" id="faq">
+    <div class="wrap faq-inner">
+      <div class="section-head">
+        <p class="eyebrow">Questions</p>
+        <h2>Frequently asked questions<span class="sq" aria-hidden="true"></span></h2>
+      </div>
+      <div class="faq">
+{faqs}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Related</p>
+        <h2>Often paired with<span class="sq" aria-hidden="true"></span></h2>
+      </div>
+      <div class="rels">
+{rel}
+      </div>
+    </div>
+  </section>
+
+  {contact(p['form'], 'Get a free marketing audit')}
+</main>
+
+{footer(p['slug'])}
+
+<script src="/script.js" defer></script>
+</body>
+</html>
+"""
+
+
+def sitemap():
+    urls = [(SITE + "/", "1.0")] + [(f"{SITE}/{p['slug']}/", "0.8") for p in PAGES] + [(SITE + "/privacy.html", "0.2")]
+    body = "\n".join(f"  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority></url>" for u, pr in urls)
+    return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}\n</urlset>\n'
+
+
+if __name__ == "__main__":
+    for p in PAGES:
+        os.makedirs(p["slug"], exist_ok=True)
+        with open(os.path.join(p["slug"], "index.html"), "w") as f:
+            f.write(page(p))
+    with open("sitemap.xml", "w") as f:
+        f.write(sitemap())
+    print("built", len(PAGES), "pages + sitemap.xml")
