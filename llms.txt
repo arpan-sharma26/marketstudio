@@ -1,6 +1,6 @@
 # Market Studio
 
-> Market Studio is a digital marketing agency based in Calgary, Alberta, working with businesses across Canada. Services: Google Ads, Meta (Facebook and Instagram) Ads, YouTube Ads, SEO and local SEO, AI search optimization (GEO and AEO), social media management, content creation, branding, web design, email and SMS marketing, AI automation, reviews and reputation, AI strategy and training, and analytics.
+> Market Studio is a digital marketing agency based in Calgary, Alberta, working with businesses across Canada. Services: Google Ads, Meta (Facebook and Instagram) Ads, YouTube Ads, SEO and local SEO, AI search optimization (GEO and AEO), social media management, content creation, branding, web design, email and SMS marketing, AI automation, AI for business operations (an outsourced AI department for small and medium-sized businesses: AI receptionists and customer service agents, invoice and document processing, CRM and lead management automation, internal knowledge assistants, automated business reporting and legacy software integrations), reviews and reputation, AI strategy and training, and analytics.
 
 Address: Suite 207 - 918 16 Ave NW, Calgary, AB T2M 0K3, Canada
 Phone: (647) 313-1074
@@ -18,6 +18,7 @@ Instagram: https://www.instagram.com/marketstudiogroup/
 - [Social media marketing agency in Calgary](https://www.marketstudio.ca/social-media-marketing/): Social media management for Calgary and Canadian businesses: content calendars, Reels, graphics and community management for Instagram, Facebook and more.
 - [Web design and landing pages in Calgary](https://www.marketstudio.ca/web-design-calgary/): Website design and landing pages for Calgary and Canadian small businesses. Fast, mobile-friendly sites built for SEO and conversions, with tracking set up.
 - [AI marketing and automation for Canadian businesses](https://www.marketstudio.ca/ai-automation-agency/): AI chatbots, AI agents and CRM automation for Canadian small businesses. Answer leads instantly, follow up automatically and get practical AI training for your team.
+- [Your outsourced AI department](https://www.marketstudio.ca/ai-business-automation/): Market Studio is the outsourced AI department for Canadian small and medium-sized businesses: AI receptionists, document processing, CRM automation, knowledge assistants, reporting and integrations.
 
 ## Other
 

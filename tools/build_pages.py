@@ -269,14 +269,65 @@ PAGES = [
       ("Which CRM do you work with?", "We work with the CRM you already use where possible, or recommend a simple one that fits your size."),
       ("Is our customer data safe?", "We set up tools with access limited to your team and follow Canadian privacy rules. See our privacy policy for details."),
     ],
-    related=["ai-search-optimization", "meta-ads-agency", "social-media-marketing", "calgary-digital-marketing-agency"],
+    related=["ai-business-automation", "ai-search-optimization", "meta-ads-agency", "social-media-marketing"],
+  ),
+  dict(
+    slug="ai-business-automation",
+    nav="AI for business operations",
+    title="AI Automation for Small Business in Canada | Outsourced AI Department",
+    desc="Market Studio is the outsourced AI department for Canadian small and medium-sized businesses: AI receptionists, document processing, CRM automation, knowledge assistants, reporting and integrations.",
+    eyebrow="AI for business operations",
+    h1="Your outsourced AI department",
+    lede="Most small and medium-sized businesses can't justify hiring their own AI engineers. We design, build and look after practical AI systems for you: agents that answer customers, read documents, update your CRM, report on the numbers and connect the software you already run.",
+    cta="Book a free AI consultation",
+    service_type="AI business automation",
+    area="Canada",
+    form="AI for Business Operations",
+    included_h2="AI systems we build and support",
+    included=[
+      ("AI receptionists and customer service agents", "Phone, chat and email agents that answer common questions, book appointments and hand anything complex to your team."),
+      ("Invoice and document processing", "Invoices, receipts, forms and contracts read, checked and entered into your accounting or records system."),
+      ("CRM and lead management automation", "Leads captured, qualified, routed and followed up automatically, with your CRM kept up to date."),
+      ("Internal knowledge assistants", "A private assistant trained on your policies, manuals and files, so staff get answers in seconds."),
+      ("Automated business reporting", "Sales, operations and marketing numbers pulled together into scheduled reports and plain summaries."),
+      ("Legacy software integrations", "Older systems connected to modern AI tools, so data moves between them without copy and paste."),
+    ],
+    h2_fit="A good fit if you",
+    fit=["Spend hours each week on data entry, inbox triage or copy and paste",
+         "Miss calls, chats or leads after hours or when the team is busy",
+         "Run older software that does not talk to your newer tools",
+         "Want to use AI but cannot justify a full-time AI engineer",
+         "Need someone to keep your AI systems running and improving after launch"],
+    steps_h2="From first conversation to a system that runs",
+    steps=[
+      ("Discover", "We map the work your team repeats and find where AI saves the most time."),
+      ("Design", "A written plan with the workflows, tools, data access and scope, agreed before any build."),
+      ("Build", "We build, test with real examples and train your team before anything goes live."),
+      ("Support", "Ongoing monitoring, maintenance and improvements as your business changes."),
+    ],
+    faqs=[
+      ("What does an outsourced AI department do?", "We act as your in-house AI team without the hiring. We find the processes worth automating, build the AI agents and integrations, train your staff and keep everything maintained."),
+      ("Do we need technical staff to work with you?", "No. We handle the design, build and upkeep. Your team only needs to tell us how the work is done today and test what we build."),
+      ("Can AI connect to our older software?", "Often, yes. We connect through the software's API, its exports and imports, a database or email. Where none of those exist, we look at other options and tell you plainly what is possible."),
+      ("Will an AI receptionist replace our staff?", "It takes the repetitive calls and messages so your team can focus on customers who need a person. Anything complex or sensitive is passed to your staff."),
+      ("How is pricing set?", "Each project starts with a free consultation. We then send a written quote for the build and, if you want it, a monthly plan for support and maintenance."),
+      ("Is our business data kept private?", "We limit access to what each system needs, prefer tools that do not train on your data, and follow Canadian privacy law. See our privacy policy for details."),
+    ],
+    related=["ai-automation-agency", "ai-search-optimization", "web-design-calgary", "calgary-digital-marketing-agency"],
   ),
 ]
 
 BY_SLUG = {p["slug"]: p for p in PAGES}
 FORM_OPTIONS = ["Not sure yet", "Paid Advertising", "Social Media", "SEO", "AI Search (GEO & AEO)", "Content Creation",
-                "Branding", "Web Development", "Email & SMS Marketing", "AI & Automation", "Reviews & Reputation",
+                "Branding", "Web Development", "Email & SMS Marketing", "AI & Automation", "AI for Business Operations", "Reviews & Reputation",
                 "AI Strategy & Training", "Analytics"]
+
+DEFAULT_STEPS = [
+  ("Audit", "We review what you have today and find the quickest wins."),
+  ("Plan", "A written plan with scope, budget and what success looks like."),
+  ("Launch", "We build everything and set up tracking before spend starts."),
+  ("Optimize", "Monthly reports and steady changes toward what works."),
+]
 
 e = lambda s: html.escape(s, quote=True)
 
@@ -299,6 +350,7 @@ def header():
     <a href="/" class="brand" aria-label="Market Studio home"><img src="/assets/brand/market-studio-logo-color.svg" alt="market studio." width="230" height="28"></a>
     <nav class="nav" id="nav" aria-label="Main">
       <a href="/#services">Services</a>
+      <a href="/ai-business-automation/">AI department</a>
       <a href="/ai-search-optimization/">AI search</a>
       <a href="/calgary-digital-marketing-agency/">Calgary</a>
       <a href="/#process">How we work</a>
@@ -322,7 +374,7 @@ def footer(current=None):
   <div class="wrap footer-inner">
     <img src="/assets/brand/market-studio-logo-white.svg" alt="market studio." class="footer-logo" width="214" height="26" loading="lazy">
     <nav class="footer-nav" aria-label="Footer">
-      <a href="/#services">Services</a><a href="/#ai-search">AI search</a><a href="/#why">Why us</a><a href="/#who">Who we help</a><a href="/#process">How we work</a><a href="/#faq">FAQ</a><a href="#contact">Contact</a><a href="/privacy.html">Privacy</a>
+      <a href="/#services">Services</a><a href="/#ai-department">AI department</a><a href="/#ai-search">AI search</a><a href="/#why">Why us</a><a href="/#who">Who we help</a><a href="/#process">How we work</a><a href="/#faq">FAQ</a><a href="#contact">Contact</a><a href="/privacy.html">Privacy</a>
     </nav>
     <a class="social" href="https://www.instagram.com/marketstudiogroup/" target="_blank" rel="noopener" aria-label="Market Studio on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@marketstudiogroup</a>
     {footer_services(current)}
@@ -419,6 +471,7 @@ def page(p):
           <summary>{e(q)}</summary>
           <p>{e(a)}</p>
         </details>""" for q, a in p["faqs"])
+    steps = "\n".join(f"""        <li><span class="step-n">{i:02d}</span><h3>{e(t)}</h3><p>{e(d)}</p></li>""" for i, (t, d) in enumerate(p.get("steps", DEFAULT_STEPS), 1))
     rel = "\n".join(f"""        <a class="rel" href="/{r}/"><span class="rel-k">{e(BY_SLUG[r]['eyebrow'])}</span><span class="rel-t">{e(BY_SLUG[r]['h1'])}</span></a>""" for r in p["related"])
     return f"""<!doctype html>
 <html lang="en-CA">
@@ -453,7 +506,7 @@ def page(p):
       <h1>{e(p['h1'])}<span class="sq" aria-hidden="true"></span></h1>
       <p class="lede">{e(p['lede'])}</p>
       <div class="hero-ctas">
-        <a href="#contact" class="btn">Book a free marketing audit</a>
+        <a href="#contact" class="btn">{e(p.get('cta', 'Book a free marketing audit'))}</a>
         <a href="tel:+16473131074" class="btn btn-ghost">Call (647) 313-1074</a>
       </div>
     </div>
@@ -463,7 +516,7 @@ def page(p):
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">What's included</p>
-        <h2>What we do for you<span class="sq" aria-hidden="true"></span></h2>
+        <h2>{e(p.get('included_h2', 'What we do for you'))}<span class="sq" aria-hidden="true"></span></h2>
       </div>
       <ul class="incs">
 {inc}
@@ -490,13 +543,10 @@ def page(p):
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">How we work</p>
-        <h2>From first call to steady growth<span class="sq" aria-hidden="true"></span></h2>
+        <h2>{e(p.get('steps_h2', 'From first call to steady growth'))}<span class="sq" aria-hidden="true"></span></h2>
       </div>
       <ol class="steps">
-        <li><span class="step-n">01</span><h3>Audit</h3><p>We review what you have today and find the quickest wins.</p></li>
-        <li><span class="step-n">02</span><h3>Plan</h3><p>A written plan with scope, budget and what success looks like.</p></li>
-        <li><span class="step-n">03</span><h3>Launch</h3><p>We build everything and set up tracking before spend starts.</p></li>
-        <li><span class="step-n">04</span><h3>Optimize</h3><p>Monthly reports and steady changes toward what works.</p></li>
+{steps}
       </ol>
     </div>
   </section>
@@ -525,7 +575,7 @@ def page(p):
     </div>
   </section>
 
-  {contact(p['form'], 'Get a free marketing audit')}
+  {contact(p['form'], 'Get a free AI consultation' if p.get('cta') else 'Get a free marketing audit')}
 </main>
 
 {footer(p['slug'])}
