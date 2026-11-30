@@ -322,6 +322,9 @@ FORM_OPTIONS = ["Not sure yet", "Paid Advertising", "Social Media", "SEO", "AI S
                 "Branding", "Web Development", "Email & SMS Marketing", "AI & Automation", "AI for Business Operations", "Reviews & Reputation",
                 "AI Strategy & Training", "Analytics"]
 
+FOOTER_ORDER = ["ai-business-automation", "ai-automation-agency", "web-design-calgary", "meta-ads-agency", "google-ads-agency",
+                "seo-calgary", "ai-search-optimization", "social-media-marketing", "calgary-digital-marketing-agency"]
+
 DEFAULT_STEPS = [
   ("Audit", "We review what you have today and find the quickest wins."),
   ("Plan", "A written plan with scope, budget and what success looks like."),
@@ -352,9 +355,8 @@ def header():
       <a href="/#services">Services</a>
       <a href="/ai-business-automation/">AI department</a>
       <a href="/ai-search-optimization/">AI search</a>
-      <a href="/calgary-digital-marketing-agency/">Calgary</a>
       <a href="/#process">How we work</a>
-      <a href="#contact" class="btn btn-small">Book a free audit</a>
+      <a href="#contact" class="btn btn-small">Free consultation</a>
     </nav>
     <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span><span></span></button>
   </div>
@@ -363,7 +365,7 @@ def header():
 
 def footer_services(current=None):
     links = []
-    for p in PAGES:
+    for p in sorted(PAGES, key=lambda p: FOOTER_ORDER.index(p["slug"])):
         cur = ' aria-current="page"' if p["slug"] == current else ""
         links.append(f'<a href="/{p["slug"]}/"{cur}>{e(p["nav"])}</a>')
     return '<nav class="footer-services" aria-label="Services">\n      ' + "".join(links) + "\n    </nav>"
