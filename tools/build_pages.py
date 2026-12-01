@@ -27,6 +27,27 @@ SAMPLES = [
        alt="Kraft tub of pistachio ice cream with a scoop in a bowl and pistachios on a mint backdrop", clip=False),
 ]
 
+# Demo work for the AI creative production page (assets/creative/).
+# Made by Market Studio to show the kind of work on a plan; not client work.
+CREATIVE_REELS = [
+  dict(key="product-commercial", cat="Product commercial · 15 s", name="Five products, one short ad",
+       desc="Product clips cut to music, with short on-screen lines and a Market Studio end card. Made for Reels and Stories. Turn the sound on for the music."),
+  dict(key="spokesperson", cat="AI presenter video · 37 s", name="A spokesperson video without a film crew",
+       desc="An AI-generated presenter in an office set, scripted, voiced, edited and captioned. Turn the sound on to hear it."),
+  dict(key="motion-graphics", cat="Motion graphics · 10 s", name="Animated explainer",
+       desc="Kinetic type and simple shapes in brand colours, for intros, explainers and end cards."),
+]
+CREATIVE_VARIANTS = [
+  dict(key="serum-ad-1x1", size="1:1 · Feed", w=720, h=720, hook="Your evening ritual, simplified.",
+       alt="Square ad for a fictional facial serum called nourish: the bottle on green stone with the line Your evening ritual, simplified."),
+  dict(key="serum-ad-4x5", size="4:5 · Feed", w=720, h=900, hook="One drop is all it takes.",
+       alt="Portrait ad for the same serum with a sage green header reading One drop is all it takes."),
+  dict(key="serum-ad-4x5-b", size="4:5 · Feed, new look", w=720, h=900, hook="Meet nourish.",
+       alt="Portrait ad for the same serum on a deep green background with the bottle in an arched frame and the line Meet nourish."),
+  dict(key="serum-ad-9x16", size="9:16 · Stories and Reels", w=720, h=1280, hook="Light as water.",
+       alt="Full-screen story ad for the same serum with the line Light as water and a Shop nourish button."),
+]
+
 PAGES = [
   dict(
     slug="calgary-digital-marketing-agency",
@@ -341,6 +362,7 @@ PAGES = [
     h1="AI creative production for brands and agencies",
     lede="A steady supply of advertising content without a production crew. We use AI tools, guided by human art direction, to make promotional videos, reels, product commercials, motion graphics and ad variations for businesses and marketing agencies across Canada and the US.",
     cta="Book a free creative consultation",
+    demos=True,
     service_type="Video and advertising creative production",
     area="North America",
     form="AI Creative Production",
@@ -359,12 +381,24 @@ PAGES = [
          "Run paid ads and need fresh variations to test each month",
          "Are a marketing agency that needs extra production capacity",
          "Want everything to look and sound like your brand"],
-    steps_h2="How a creative plan works",
+    steps_h2="How it works",
     steps=[
-      ("Brief", "We learn your brand, products, audience and goals, and gather your logos, fonts and footage."),
-      ("Create", "Our team writes, generates, edits and art-directs every piece by hand."),
-      ("Review", "You review each piece and ask for changes before anything is final."),
-      ("Deliver", "Final files in every size you need, with fresh work each month on your plan."),
+      ("Brief", "Tell us about your brand, products, audience and goals, and share your logos, fonts, product photos and any footage."),
+      ("First drafts", "Our team writes, generates, edits and art-directs the first version of each piece."),
+      ("Revisions", "You review every draft and tell us what to change. We make the changes before anything is final."),
+      ("Final files", "You get the finished files in every size you need, and we plan the next batch together."),
+    ],
+    monthly_h2="What's included each month",
+    monthly_sub="Every plan is sized to how much content you need. Each month includes:",
+    monthly=[
+      "A set amount of new creative, agreed in your written proposal",
+      "A mix of videos, reels, motion graphics and static ads to suit your channels",
+      "Every piece sized for the placements you run: 1:1, 4:5, 9:16 and 16:9",
+      "Scripts, captions, on-screen text and royalty-free music",
+      "Ad variations with different hooks and layouts, ready to test",
+      "Revisions on every piece before it is final",
+      "Final files you own, ready to post or hand to your ad team",
+      "A monthly check-in to plan the next batch",
     ],
     faqs=[
       ("Is the content made entirely by AI?", "No. We use AI tools to speed up production, and our team writes the scripts, directs the look, edits the results and checks every piece before you see it."),
@@ -372,6 +406,7 @@ PAGES = [
       ("Can you use our existing footage and brand assets?", "Yes. We work with your logos, fonts, colours, product photos and footage so everything stays on brand."),
       ("How does pricing work?", "Creative is offered as a monthly plan sized to how much content you need. After a free consultation we send a written proposal."),
       ("Who owns the finished content?", "You do. Once delivered, the final files are yours to use in your ads, social media and website."),
+      ("Is the work on this page from real clients?", "No. The videos and ads on this page are demo pieces made by our team to show the kind of work we deliver. The products, brands and presenter are fictional."),
       ("Do you work with businesses in the US?", "Yes. Our office is in Calgary and we work with businesses and agencies across Canada and the United States."),
     ],
     related=["ai-product-photography", "meta-ads-agency", "social-media-marketing", "ai-business-automation"],
@@ -641,6 +676,65 @@ def samples_section(p):
 """
 
 
+def demos_section(p):
+    if not p.get("demos"):
+        return ""
+    reels = "\n".join(f"""        <figure class="reel">
+          <video class="lazy-clip" muted loop playsinline controls preload="none" poster="/assets/creative/{r['key']}-poster.webp" data-src="/assets/creative/{r['key']}.mp4" width="540" height="960" aria-label="Demo video: {e(r['name'])}"></video>
+          <figcaption><span class="sample-cat">{e(r['cat'])}</span><h3>{e(r['name'])}</h3><p>{e(r['desc'])}</p></figcaption>
+        </figure>""" for r in CREATIVE_REELS)
+    variants = "\n".join(f"""        <figure class="variant">
+          <picture><source type="image/webp" srcset="/assets/creative/{v['key']}.webp"><img src="/assets/creative/{v['key']}.jpg" alt="{e(v['alt'])}" width="{v['w']}" height="{v['h']}" loading="lazy" decoding="async"></picture>
+          <figcaption><span class="sample-cat">{e(v['size'])}</span><span class="sample-name">{e(v['hook'])}</span></figcaption>
+        </figure>""" for v in CREATIVE_VARIANTS)
+    return f"""  <section class="section section-tight samples-sec" id="demo">
+    <div class="wrap">
+      <div class="section-head section-head-split">
+        <p class="eyebrow">Demo work</p>
+        <h2>See what we make<span class="sq" aria-hidden="true"></span></h2>
+        <p class="section-sub">Demo pieces made by the Market Studio creative team to show the kind of work on a monthly plan. They are samples, not client work.</p>
+      </div>
+      <div class="reels">
+{reels}
+      </div>
+      <div class="clips-head">
+        <h3>One product, four ad variations</h3>
+        <p>Different hooks, layouts and sizes from a single product photo, ready to test.</p>
+      </div>
+      <div class="variants">
+{variants}
+      </div>
+      <p class="samples-note">Demo work created by Market Studio for illustration. Products, brands and the presenter are AI-generated and fictional.</p>
+    </div>
+  </section>
+
+"""
+
+
+def monthly_section(p):
+    items = p.get("monthly")
+    if not items:
+        return ""
+    lis = "\n".join(f"          <li>{e(m)}</li>" for m in items)
+    return f"""  <section class="section section-tight">
+    <div class="wrap fit-inner">
+      <div class="section-head">
+        <p class="eyebrow">Monthly plan</p>
+        <h2>{e(p['monthly_h2'])}<span class="sq" aria-hidden="true"></span></h2>
+        <p class="section-sub">{e(p['monthly_sub'])}</p>
+      </div>
+      <div>
+        <ul class="fit">
+{lis}
+        </ul>
+        <p class="fit-note">No fixed packages. We send a written proposal after a free consultation.</p>
+      </div>
+    </div>
+  </section>
+
+"""
+
+
 def page(p):
     url = f"{SITE}/{p['slug']}/"
     inc = "\n".join(f"""        <li class="inc"><h3>{e(t)}</h3><p>{e(d)}</p></li>""" for t, d in p["included"])
@@ -690,7 +784,7 @@ def page(p):
 {'      </div>' + chr(10) if p.get('hero_clip') else ''}{hero_media(p)}    </div>
   </section>
 
-{samples_section(p)}{local_section(p)}  <section class="section section-tight">
+{samples_section(p)}{demos_section(p)}{local_section(p)}  <section class="section section-tight">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">What's included</p>
@@ -702,7 +796,7 @@ def page(p):
     </div>
   </section>
 
-  <section class="section section-mist section-tight">
+{monthly_section(p)}  <section class="section section-mist section-tight">
     <div class="wrap fit-inner">
       <div class="section-head">
         <p class="eyebrow">Fit</p>
