@@ -30,12 +30,22 @@ SAMPLES = [
 # Demo work for the AI creative production page (assets/creative/).
 # Made by Market Studio to show the kind of work on a plan; not client work.
 CREATIVE_REELS = [
-  dict(key="product-commercial", cat="Product commercial · 15 s", name="Five products, one short ad",
-       desc="Product clips cut to music, with short on-screen lines and a Market Studio end card. Made for Reels and Stories. Turn the sound on for the music."),
+  dict(key="brand-reel", cat="Brand reel · 15 s", name="Nine scenes, one short reel",
+       desc="Lifestyle and product clips cut to music, with short labels and a Market Studio end card. Made for Reels and Stories. Turn the sound on for the music."),
   dict(key="spokesperson", cat="AI presenter video · 37 s", name="A spokesperson video without a film crew",
        desc="An AI-generated presenter in an office set, scripted, voiced, edited and captioned. Turn the sound on to hear it."),
   dict(key="motion-graphics", cat="Motion graphics · 10 s", name="Animated explainer",
        desc="Kinetic type and simple shapes in brand colours, for intros, explainers and end cards."),
+]
+CREATIVE_LIFESTYLE = [
+  dict(key="coffee", cat="Café", name="Morning coffee by the window",
+       label="Demo ad video for a fictional café brand: a woman sips coffee at a sunny window table with a croissant"),
+  dict(key="runner", cat="Activewear", name="Sunrise run on the waterfront",
+       label="Demo ad video for a fictional activewear brand: a man runs along a waterfront boardwalk at sunrise"),
+  dict(key="burger", cat="Restaurant", name="Signature burger, served hot",
+       label="Demo ad video for a fictional burger restaurant: a burger, fries and a cola on a wooden board in a busy dining room"),
+  dict(key="salon", cat="Hair salon", name="The reveal at the mirror",
+       label="Demo ad video for a fictional hair salon: a client smiles at her new waves in a round mirror"),
 ]
 CREATIVE_VARIANTS = [
   dict(key="serum-ad-1x1", size="1:1 · Feed", w=720, h=720, hook="Your evening ritual, simplified.",
@@ -406,7 +416,7 @@ PAGES = [
       ("Can you use our existing footage and brand assets?", "Yes. We work with your logos, fonts, colours, product photos and footage so everything stays on brand."),
       ("How does pricing work?", "Creative is offered as a monthly plan sized to how much content you need. After a free consultation we send a written proposal."),
       ("Who owns the finished content?", "You do. Once delivered, the final files are yours to use in your ads, social media and website."),
-      ("Is the work on this page from real clients?", "No. The videos and ads on this page are demo pieces made by our team to show the kind of work we deliver. The products, brands and presenter are fictional."),
+      ("Is the work on this page from real clients?", "No. The videos and ads on this page are demo pieces made by our team to show the kind of work we deliver. The people, products, brands and presenter are fictional."),
       ("Do you work with businesses in the US?", "Yes. Our office is in Calgary and we work with businesses and agencies across Canada and the United States."),
     ],
     related=["ai-product-photography", "meta-ads-agency", "social-media-marketing", "ai-business-automation"],
@@ -683,6 +693,10 @@ def demos_section(p):
           <video class="lazy-clip" muted loop playsinline controls preload="none" poster="/assets/creative/{r['key']}-poster.webp" data-src="/assets/creative/{r['key']}.mp4" width="540" height="960" aria-label="Demo video: {e(r['name'])}"></video>
           <figcaption><span class="sample-cat">{e(r['cat'])}</span><h3>{e(r['name'])}</h3><p>{e(r['desc'])}</p></figcaption>
         </figure>""" for r in CREATIVE_REELS)
+    lifestyle = "\n".join(f"""        <figure class="ls">
+          <video class="lazy-clip" muted loop playsinline preload="none" poster="/assets/creative/lifestyle-{c['key']}-poster.webp" data-src="/assets/creative/lifestyle-{c['key']}.mp4" width="576" height="720" aria-label="{e(c['label'])}"></video>
+          <figcaption><span class="sample-cat">{e(c['cat'])}</span><span class="sample-name">{e(c['name'])}</span></figcaption>
+        </figure>""" for c in CREATIVE_LIFESTYLE)
     variants = "\n".join(f"""        <figure class="variant">
           <picture><source type="image/webp" srcset="/assets/creative/{v['key']}.webp"><img src="/assets/creative/{v['key']}.jpg" alt="{e(v['alt'])}" width="{v['w']}" height="{v['h']}" loading="lazy" decoding="async"></picture>
           <figcaption><span class="sample-cat">{e(v['size'])}</span><span class="sample-name">{e(v['hook'])}</span></figcaption>
@@ -692,7 +706,14 @@ def demos_section(p):
       <div class="section-head section-head-split">
         <p class="eyebrow">Demo work</p>
         <h2>See what we make<span class="sq" aria-hidden="true"></span></h2>
-        <p class="section-sub">Demo pieces made by the Market Studio creative team to show the kind of work on a monthly plan. They are samples, not client work.</p>
+        <p class="section-sub">Lifestyle ads for four kinds of business, made by the Market Studio creative team to show the kind of work on a monthly plan. They are demo pieces for fictional brands, not client work.</p>
+      </div>
+      <div class="lifestyle">
+{lifestyle}
+      </div>
+      <div class="clips-head">
+        <h3>Reels, presenters and motion graphics</h3>
+        <p>Short edited pieces with music, voice and captions.</p>
       </div>
       <div class="reels">
 {reels}
@@ -704,7 +725,7 @@ def demos_section(p):
       <div class="variants">
 {variants}
       </div>
-      <p class="samples-note">Demo work created by Market Studio for illustration. Products, brands and the presenter are AI-generated and fictional.</p>
+      <p class="samples-note">Demo work created by Market Studio for illustration. People, products, brands and the presenter are AI-generated and fictional.</p>
     </div>
   </section>
 
