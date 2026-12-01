@@ -484,7 +484,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 }
 
 /* AI creative production demo work */
-.reels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; max-width: 980px; }
+.reels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; max-width: 660px; }
 .reel { margin: 0; display: grid; gap: 14px; align-content: start; }
 .reel video { width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: var(--r); background: var(--navy, #0B2C3D); display: block; }
 .reel figcaption { display: grid; gap: 6px; }

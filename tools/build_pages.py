@@ -32,8 +32,6 @@ SAMPLES = [
 CREATIVE_REELS = [
   dict(key="brand-reel", cat="Brand reel · 15 s", name="Nine scenes, one short reel",
        desc="Lifestyle and product clips cut to music, with short labels and a Market Studio end card. Made for Reels and Stories. Turn the sound on for the music."),
-  dict(key="spokesperson", cat="AI presenter video · 37 s", name="A spokesperson video without a film crew",
-       desc="An AI-generated presenter in an office set, scripted, voiced, edited and captioned. Turn the sound on to hear it."),
   dict(key="motion-graphics", cat="Motion graphics · 10 s", name="Animated explainer",
        desc="Kinetic type and simple shapes in brand colours, for intros, explainers and end cards."),
 ]
@@ -416,7 +414,7 @@ PAGES = [
       ("Can you use our existing footage and brand assets?", "Yes. We work with your logos, fonts, colours, product photos and footage so everything stays on brand."),
       ("How does pricing work?", "Creative is offered as a monthly plan sized to how much content you need. After a free consultation we send a written proposal."),
       ("Who owns the finished content?", "You do. Once delivered, the final files are yours to use in your ads, social media and website."),
-      ("Is the work on this page from real clients?", "No. The videos and ads on this page are demo pieces made by our team to show the kind of work we deliver. The people, products, brands and presenter are fictional."),
+      ("Is the work on this page from real clients?", "No. The videos and ads on this page are demo pieces made by our team to show the kind of work we deliver. The people, products and brands are fictional."),
       ("Do you work with businesses in the US?", "Yes. Our office is in Calgary and we work with businesses and agencies across Canada and the United States."),
     ],
     related=["ai-product-photography", "meta-ads-agency", "social-media-marketing", "ai-business-automation"],
@@ -712,8 +710,8 @@ def demos_section(p):
 {lifestyle}
       </div>
       <div class="clips-head">
-        <h3>Reels, presenters and motion graphics</h3>
-        <p>Short edited pieces with music, voice and captions.</p>
+        <h3>Reels and motion graphics</h3>
+        <p>Short edited pieces with music, text and your branding.</p>
       </div>
       <div class="reels">
 {reels}
@@ -725,7 +723,7 @@ def demos_section(p):
       <div class="variants">
 {variants}
       </div>
-      <p class="samples-note">Demo work created by Market Studio for illustration. People, products, brands and the presenter are AI-generated and fictional.</p>
+      <p class="samples-note">Demo work created by Market Studio for illustration. People, products and brands are AI-generated and fictional.</p>
     </div>
   </section>
 
