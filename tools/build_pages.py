@@ -10,6 +10,23 @@ import html, json, os, datetime
 SITE = "https://www.marketstudio.ca"
 TODAY = datetime.date.today().isoformat()
 
+# Demo visuals for the virtual product photography page (assets/samples/).
+# These are Market Studio sample images, not client work. To show a before/after
+# pair, add the plain phone photo as assets/samples/<key>-before-{480,880}.webp and
+# set before=True: the card becomes a drag-to-compare slider automatically.
+SAMPLES = [
+  dict(key="necklace", cat="Jewellery", name="Gold pendant necklace on travertine",
+       alt="Fine gold chain necklace with a small heart pendant on a sunlit travertine surface", clip=True),
+  dict(key="serum", cat="Skincare", name="Facial serum on green stone",
+       alt="Frosted glass serum bottle with a dropper on a green stone counter in soft window light", clip=True),
+  dict(key="jam", cat="Food", name="Strawberry jam, breakfast scene",
+       alt="Jar of homemade strawberry jam on a linen cloth with fresh strawberries and toast", clip=True),
+  dict(key="armchair", cat="Furniture", name="Lounge chair, styled living room",
+       alt="Oak frame lounge chair with cream boucle cushions in a bright, minimal living room", clip=True),
+  dict(key="ice-cream", cat="Frozen dessert", name="Pistachio ice cream on mint",
+       alt="Kraft tub of pistachio ice cream with a scoop in a bowl and pistachios on a mint backdrop", clip=False),
+]
+
 PAGES = [
   dict(
     slug="calgary-digital-marketing-agency",
@@ -368,6 +385,8 @@ PAGES = [
     h1="Virtual product photography studio",
     lede="Send us basic photos of your products, even ones taken on a phone. We turn them into professional commercial images: clean studio shots, lifestyle scenes and ad-ready visuals, without booking a photographer, a set or models.",
     cta="Book a free product photo consultation",
+    hero_clip="ice-cream",
+    samples=SAMPLES,
     service_type="Product photography",
     area="North America",
     form="Virtual Product Photography",
@@ -556,6 +575,72 @@ def local_section(p):
 """
 
 
+def sample_pic(key, suffix, alt, eager=False):
+    load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
+    jpg = f'<img src="/assets/samples/{key}{suffix}-880.jpg" ' if not suffix else f'<img src="/assets/samples/{key}{suffix}-880.webp" '
+    return (f'<picture><source type="image/webp" srcset="/assets/samples/{key}{suffix}-480.webp 480w, /assets/samples/{key}{suffix}-880.webp 880w" '
+            f'sizes="(max-width: 620px) 92vw, (max-width: 980px) 46vw, 380px">'
+            f'{jpg}alt="{e(alt)}" width="880" height="1100" {load}></picture>')
+
+
+def hero_media(p):
+    k = p.get("hero_clip")
+    if not k:
+        return ""
+    return f"""      <figure class="hero-clip">
+        <video class="lazy-clip" muted loop playsinline preload="none" poster="/assets/samples/{k}-poster.webp" data-src="/assets/samples/{k}.mp4" width="540" height="960" aria-label="Sample product video: {e(next((x['name'] for x in SAMPLES if x['key'] == k), k))}"></video>
+        <figcaption>Sample clip</figcaption>
+      </figure>
+"""
+
+
+def samples_section(p):
+    items = p.get("samples")
+    if not items:
+        return ""
+    cards = []
+    for s_ in items:
+        k = s_["key"]
+        if s_.get("before"):
+            media = f"""<div class="compare" style="--pos:50%">
+            <div class="compare-before">{sample_pic(k, "-before", "Original phone photo: " + s_["alt"])}<span class="tag">Before</span></div>
+            <div class="compare-after">{sample_pic(k, "", s_["alt"])}<span class="tag tag-after">After</span></div>
+            <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after: {e(s_['name'])}">
+          </div>"""
+        else:
+            media = sample_pic(k, "", s_["alt"])
+        cards.append(f"""        <figure class="sample">
+          {media}
+          <figcaption><span class="sample-cat">{e(s_['cat'])}</span><span class="sample-name">{e(s_['name'])}</span></figcaption>
+        </figure>""")
+    clips = "\n".join(f"""        <figure class="clip">
+          <video class="lazy-clip" muted loop playsinline preload="none" poster="/assets/samples/{s_['key']}-poster.webp" data-src="/assets/samples/{s_['key']}.mp4" width="540" height="960" aria-label="Sample product video: {e(s_['name'])}"></video>
+          <figcaption>{e(s_['cat'])}</figcaption>
+        </figure>""" for s_ in items if s_.get("clip"))
+    return f"""  <section class="section section-tight samples-sec" id="samples">
+    <div class="wrap">
+      <div class="section-head section-head-split">
+        <p class="eyebrow">Sample work</p>
+        <h2>What the studio produces<span class="sq" aria-hidden="true"></span></h2>
+        <p class="section-sub">A set of demo visuals made in the Market Studio product studio to show the kind of images and clips we deliver. They are samples, not client work.</p>
+      </div>
+      <div class="samples">
+{chr(10).join(cards)}
+      </div>
+      <div class="clips-head">
+        <h3>The same products, in motion</h3>
+        <p>Short, silent loops for reels, ads and product pages.</p>
+      </div>
+      <div class="clips">
+{clips}
+      </div>
+      <p class="samples-note">Demo visuals created by Market Studio for illustration. Products and labels are fictional.</p>
+    </div>
+  </section>
+
+"""
+
+
 def page(p):
     url = f"{SITE}/{p['slug']}/"
     inc = "\n".join(f"""        <li class="inc"><h3>{e(t)}</h3><p>{e(d)}</p></li>""" for t, d in p["included"])
@@ -592,9 +677,9 @@ def page(p):
 {header()}
 
 <main id="top">
-  <section class="page-hero">
+  <section class="page-hero{' page-hero-media' if p.get('hero_clip') else ''}">
     <div class="wrap">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">{e(p['nav'])}</span></nav>
+{'      <div class="hero-text">' + chr(10) if p.get('hero_clip') else ''}      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">{e(p['nav'])}</span></nav>
       <p class="eyebrow">{e(p['eyebrow'])}</p>
       <h1>{e(p['h1'])}<span class="sq" aria-hidden="true"></span></h1>
       <p class="lede">{e(p['lede'])}</p>
@@ -602,10 +687,10 @@ def page(p):
         <a href="#contact" class="btn">{e(p.get('cta', 'Book a free marketing audit'))}</a>
         <a href="tel:+16473131074" class="btn btn-ghost">Call (647) 313-1074</a>
       </div>
-    </div>
+{'      </div>' + chr(10) if p.get('hero_clip') else ''}{hero_media(p)}    </div>
   </section>
 
-{local_section(p)}  <section class="section section-tight">
+{samples_section(p)}{local_section(p)}  <section class="section section-tight">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">What's included</p>
