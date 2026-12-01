@@ -191,6 +191,19 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .section-sub { color: var(--muted); font-size: 1.08rem; max-width: 56ch; }
 
 /* Services */
+.studios { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.studio { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 30px 30px 28px; display: flex; flex-direction: column; gap: 12px; color: inherit; text-decoration: none; transition: border-color .25s, transform .25s; }
+.studio:hover { border-color: var(--mint); transform: translateY(-2px); }
+.studio h3 { font-size: 1.4rem; }
+.studio p:not(.ai-abbr) { color: var(--ink-2); font-size: 0.98rem; margin: 0; }
+.studio-go { margin-top: auto; padding-top: 6px; font: 500 0.92rem var(--f-display); color: var(--teal-ink); }
+.studio-go::after { content: " →"; }
+@media (max-width: 760px) { .studios { grid-template-columns: minmax(0, 1fr); } .studio { padding: 26px 22px; } }
+.svc-group-head { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin: 0 0 22px; }
+.services + .svc-group-head { margin-top: 56px; }
+.svc-group-k { font: 600 0.78rem/1 var(--f-display); letter-spacing: .14em; text-transform: uppercase; color: var(--teal-ink); display: flex; align-items: center; gap: 8px; margin: 0; }
+.svc-group-k::before { content: ""; width: 7px; height: 7px; background: var(--mint); }
+.svc-group-t { font: 600 1.32rem/1.2 var(--f-display); color: var(--ink); margin: 0; }
 .services { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
 .service {
   background: var(--surface); padding: 34px 30px 30px; display: flex; flex-direction: column; gap: 12px;
