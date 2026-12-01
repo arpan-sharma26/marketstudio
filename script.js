@@ -71,4 +71,31 @@
     });
   }
 
+  // Sample clips: load and play only while on screen; respect reduced motion
+  var clips = document.querySelectorAll('video.lazy-clip');
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function loadClip(v) { if (!v.src && v.dataset.src) { v.src = v.dataset.src; } }
+  if (clips.length) {
+    if (still) {
+      clips.forEach(function (v) { v.controls = true; v.preload = 'none'; v.addEventListener('play', function () { loadClip(v); }, { once: true }); if (v.dataset.src) v.src = v.dataset.src; });
+    } else if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          var v = en.target;
+          if (en.isIntersecting) { loadClip(v); var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+          else if (!v.paused) { v.pause(); }
+        });
+      }, { rootMargin: '120px 0px', threshold: 0.25 });
+      clips.forEach(function (v) { io.observe(v); });
+    } else {
+      clips.forEach(function (v) { loadClip(v); v.autoplay = true; });
+    }
+  }
+
+  // Before/after compare sliders
+  document.querySelectorAll('.compare').forEach(function (c) {
+    var r = c.querySelector('.compare-range');
+    if (r) r.addEventListener('input', function () { c.style.setProperty('--pos', r.value + '%'); });
+  });
+
 })();
