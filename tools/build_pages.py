@@ -315,14 +315,102 @@ PAGES = [
     ],
     related=["ai-automation-agency", "ai-search-optimization", "web-design-calgary", "calgary-digital-marketing-agency"],
   ),
+  dict(
+    slug="ai-creative-production",
+    nav="AI creative production",
+    title="AI Video & Ad Creative Production | Market Studio",
+    desc="AI creative production for businesses and marketing agencies in Canada and the US: promotional videos, reels, product commercials, motion graphics, ad variations and branded social content, on a monthly plan.",
+    eyebrow="AI creative production",
+    h1="AI creative production for brands and agencies",
+    lede="A steady supply of advertising content without a production crew. We use AI tools, guided by human art direction, to make promotional videos, reels, product commercials, motion graphics and ad variations for businesses and marketing agencies across Canada and the US.",
+    cta="Book a free creative consultation",
+    service_type="Video and advertising creative production",
+    area="North America",
+    form="AI Creative Production",
+    included_h2="What we produce",
+    included=[
+      ("Promotional videos and reels", "Short videos for Instagram, TikTok, YouTube and Facebook, scripted, edited and captioned."),
+      ("Product commercials", "Polished product spots for ads, websites and launches, without a studio shoot."),
+      ("Motion graphics", "Animated logos, explainers, text animations and on-brand graphic sequences."),
+      ("Ad creative variations", "Several versions of each ad, with different hooks, formats and sizes, ready to test."),
+      ("Branded social content", "A regular flow of posts, carousels and stories in your brand's look and voice."),
+      ("Monthly creative plans", "A set amount of creative each month, with a simple request and review process."),
+    ],
+    h2_fit="A good fit if you",
+    fit=["Need more ad creative than your team can make",
+         "Want video content without booking a film crew for every idea",
+         "Run paid ads and need fresh variations to test each month",
+         "Are a marketing agency that needs extra production capacity",
+         "Want everything to look and sound like your brand"],
+    steps_h2="How a creative plan works",
+    steps=[
+      ("Brief", "We learn your brand, products, audience and goals, and gather your logos, fonts and footage."),
+      ("Create", "Our team writes, generates, edits and art-directs every piece by hand."),
+      ("Review", "You review each piece and ask for changes before anything is final."),
+      ("Deliver", "Final files in every size you need, with fresh work each month on your plan."),
+    ],
+    faqs=[
+      ("Is the content made entirely by AI?", "No. We use AI tools to speed up production, and our team writes the scripts, directs the look, edits the results and checks every piece before you see it."),
+      ("Do you work with marketing agencies?", "Yes. Agencies use us for extra production capacity on their clients' campaigns, from ad variations to full videos."),
+      ("Can you use our existing footage and brand assets?", "Yes. We work with your logos, fonts, colours, product photos and footage so everything stays on brand."),
+      ("How does pricing work?", "Creative is offered as a monthly plan sized to how much content you need. After a free consultation we send a written proposal."),
+      ("Who owns the finished content?", "You do. Once delivered, the final files are yours to use in your ads, social media and website."),
+      ("Do you work with businesses in the US?", "Yes. Our office is in Calgary and we work with businesses and agencies across Canada and the United States."),
+    ],
+    related=["ai-product-photography", "meta-ads-agency", "social-media-marketing", "ai-business-automation"],
+  ),
+  dict(
+    slug="ai-product-photography",
+    nav="Virtual product photography",
+    title="Virtual Product Photography & AI Product Images | Market Studio",
+    desc="Send basic photos of your products and get professional commercial images: studio shots, lifestyle scenes and marketplace-ready photos for Shopify, Amazon, ads and social. Canada and the US.",
+    eyebrow="Virtual product photography",
+    h1="Virtual product photography studio",
+    lede="Send us basic photos of your products, even ones taken on a phone. We turn them into professional commercial images: clean studio shots, lifestyle scenes and ad-ready visuals, without booking a photographer, a set or models.",
+    cta="Book a free product photo consultation",
+    service_type="Product photography",
+    area="North America",
+    form="Virtual Product Photography",
+    included_h2="What you get",
+    included=[
+      ("Studio and white-background shots", "Clean, consistent product photos that meet Shopify, Amazon and marketplace image guidelines."),
+      ("Lifestyle scenes", "Your product placed in realistic settings that suit your brand and your customers."),
+      ("Colour and variant images", "Every colour, finish or flavour shown consistently, from one set of source photos."),
+      ("Seasonal and campaign visuals", "Fresh scenes for holidays, launches and sales without a new photo shoot."),
+      ("Ad and social formats", "Images cropped and laid out for ads, Instagram, Pinterest and email."),
+      ("Product video clips", "Short moving shots of your product for reels, ads and product pages."),
+    ],
+    h2_fit="Built for",
+    fit=["Jewellery and fashion brands",
+         "Cosmetics and skincare brands",
+         "Furniture and home decor businesses",
+         "Food and beverage brands",
+         "Amazon and Shopify sellers with large or growing catalogues"],
+    steps_h2="How it works",
+    steps=[
+      ("Upload", "Send a few clear photos of each product from different angles."),
+      ("Direct", "Tell us the look you want, or we suggest scenes that fit your brand."),
+      ("Create", "We produce and retouch the images, keeping your product's shape, colour and details accurate."),
+      ("Approve", "You review every image and ask for changes before you receive the final files."),
+    ],
+    faqs=[
+      ("What is virtual product photography?", "It is product photography made from photos you already have. Instead of a studio shoot, we use AI tools and retouching to place your product in clean studio shots or realistic scenes."),
+      ("Will the product look exactly like ours?", "That is our first priority. We keep the shape, colour, materials and details true to your source photos, and you approve every image before it is final."),
+      ("What photos do we need to send?", "A few clear, well-lit photos of each product from different angles. A phone camera is usually fine, and we tell you if anything needs a retake."),
+      ("Can we use the images on Amazon and Shopify?", "Yes. We deliver sizes and backgrounds that suit each marketplace's image guidelines, along with lifestyle images for your store, ads and social media."),
+      ("How is pricing set?", "Per product or as a monthly plan for brands that add products often. We send a written quote after a free consultation."),
+      ("Do you work with sellers in the US?", "Yes. We work with brands and sellers across Canada and the United States, entirely online."),
+    ],
+    related=["ai-creative-production", "meta-ads-agency", "web-design-calgary", "ai-business-automation"],
+  ),
 ]
 
 BY_SLUG = {p["slug"]: p for p in PAGES}
 FORM_OPTIONS = ["Not sure yet", "Paid Advertising", "Social Media", "SEO", "AI Search (GEO & AEO)", "Content Creation",
-                "Branding", "Web Development", "Email & SMS Marketing", "AI & Automation", "AI for Business Operations", "Reviews & Reputation",
+                "Branding", "Web Development", "Email & SMS Marketing", "AI & Automation", "AI for Business Operations", "AI Creative Production", "Virtual Product Photography", "Reviews & Reputation",
                 "AI Strategy & Training", "Analytics"]
 
-FOOTER_ORDER = ["ai-business-automation", "ai-automation-agency", "web-design-calgary", "meta-ads-agency", "google-ads-agency",
+FOOTER_ORDER = ["ai-business-automation", "ai-creative-production", "ai-product-photography", "ai-automation-agency", "web-design-calgary", "meta-ads-agency", "google-ads-agency",
                 "seo-calgary", "ai-search-optimization", "social-media-marketing", "calgary-digital-marketing-agency"]
 
 DEFAULT_STEPS = [
@@ -353,8 +441,9 @@ def header():
     <a href="/" class="brand" aria-label="Market Studio home"><img src="/assets/brand/market-studio-logo-color.svg" alt="market studio." width="230" height="28"></a>
     <nav class="nav" id="nav" aria-label="Main">
       <a href="/#services">Services</a>
-      <a href="/ai-business-automation/">AI department</a>
-      <a href="/ai-search-optimization/">AI search</a>
+      <a href="/ai-business-automation/">AI automation</a>
+      <a href="/ai-creative-production/">AI creative</a>
+      <a href="/ai-product-photography/">Product photos</a>
       <a href="/#process">How we work</a>
       <a href="#contact" class="btn btn-small">Free consultation</a>
     </nav>
@@ -376,7 +465,7 @@ def footer(current=None):
   <div class="wrap footer-inner">
     <img src="/assets/brand/market-studio-logo-white.svg" alt="market studio." class="footer-logo" width="214" height="26" loading="lazy">
     <nav class="footer-nav" aria-label="Footer">
-      <a href="/#services">Services</a><a href="/#ai-department">AI department</a><a href="/#ai-search">AI search</a><a href="/#why">Why us</a><a href="/#who">Who we help</a><a href="/#process">How we work</a><a href="/#faq">FAQ</a><a href="#contact">Contact</a><a href="/privacy.html">Privacy</a>
+      <a href="/#services">Services</a><a href="/#ai-department">AI department</a><a href="/#studios">What we do</a><a href="/#ai-search">AI search</a><a href="/#why">Why us</a><a href="/#who">Who we help</a><a href="/#process">How we work</a><a href="/#faq">FAQ</a><a href="#contact">Contact</a><a href="/privacy.html">Privacy</a>
     </nav>
     <a class="social" href="https://www.instagram.com/marketstudiogroup/" target="_blank" rel="noopener" aria-label="Market Studio on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@marketstudiogroup</a>
     {footer_services(current)}
@@ -386,14 +475,14 @@ def footer(current=None):
 </footer>"""
 
 
-def contact(selected, heading):
+def contact(selected, heading, blurb="Tell us about your business and goals. We'll reply with where you're losing leads and what we'd do first."):
     opts = "".join(f'<option{" selected" if o == selected else ""}>{e(o)}</option>' for o in FORM_OPTIONS)
     return f"""<section class="section contact on-navy" id="contact">
     <div class="wrap contact-inner">
       <div class="contact-copy">
         <p class="eyebrow">Let's talk</p>
         <h2>{e(heading)}<span class="sq" aria-hidden="true"></span></h2>
-        <p>Tell us about your business and goals. We'll reply with where you're losing leads and what we'd do first.</p>
+        <p>{e(blurb)}</p>
         <dl class="contact-list">
           <div><dt>Email</dt><dd><a href="mailto:hello.marketstudio@gmail.com">hello.marketstudio@gmail.com</a></dd></div>
           <div><dt>Phone</dt><dd><a href="tel:+16473131074">(647) 313-1074</a></dd></div>
@@ -422,11 +511,13 @@ def schema(p):
     url = f"{SITE}/{p['slug']}/"
     area = ({"@type": "City", "name": "Calgary", "containedInPlace": {"@type": "AdministrativeArea", "name": "Alberta"}}
             if p["area"] == "Calgary" else {"@type": "Country", "name": "Canada"})
+    if p["area"] == "North America":
+        area_list = [{"@type": "Country", "name": "Canada"}, {"@type": "Country", "name": "United States"}]
     graph = [
       {"@type": "Service", "@id": url + "#service", "name": p["h1"], "serviceType": p["service_type"],
        "description": p["desc"], "url": url,
        "provider": {"@id": SITE + "/#business"},
-       "areaServed": [area] if p["area"] == "Canada" else [area] + [{"@type": "City", "name": a} for a in p.get("areas", []) if not a.startswith(("Calgary", "Downtown"))] + [{"@type": "Country", "name": "Canada"}],
+       "areaServed": area_list if p["area"] == "North America" else [area] if p["area"] == "Canada" else [area] + [{"@type": "City", "name": a} for a in p.get("areas", []) if not a.startswith(("Calgary", "Downtown"))] + [{"@type": "Country", "name": "Canada"}],
        "hasOfferCatalog": {"@type": "OfferCatalog", "name": p["h1"],
                            "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": t, "description": d}} for t, d in p["included"]]}},
       {"@type": "ProfessionalService", "@id": SITE + "/#business", "name": "Market Studio", "url": SITE + "/",
@@ -536,7 +627,7 @@ def page(p):
         <ul class="fit">
 {fit}
         </ul>
-        <p class="fit-note">Based in Calgary at Suite 207 - 918 16 Ave NW, working with businesses across Canada.</p>
+        <p class="fit-note">{e(p.get("fit_note", "Based in Calgary at Suite 207 - 918 16 Ave NW, working with businesses across Canada and the US."))}</p>
       </div>
     </div>
   </section>
@@ -577,7 +668,7 @@ def page(p):
     </div>
   </section>
 
-  {contact(p['form'], 'Get a free AI consultation' if p.get('cta') else 'Get a free marketing audit')}
+  {contact(p['form'], p.get('contact_h2', 'Book a free consultation' if p.get('cta') else 'Get a free marketing audit'), p.get('contact_blurb', 'Tell us about your business and what you need. We will reply with ideas and what we would do first.' if p.get('cta') else 'Tell us about your business and goals. We will reply with where you are losing leads and what we would do first.'))}
 </main>
 
 {footer(p['slug'])}
