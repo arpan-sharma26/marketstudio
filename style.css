@@ -482,3 +482,31 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .clip { scroll-snap-align: start; }
   .clips-head { margin-top: 56px; }
 }
+
+/* AI creative production demo work */
+.reels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; max-width: 660px; }
+.reel { margin: 0; display: grid; gap: 14px; align-content: start; }
+.reel video { width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: var(--r); background: var(--navy, #0B2C3D); display: block; }
+.reel figcaption { display: grid; gap: 6px; }
+.reel h3 { font-size: 1.15rem; }
+.reel p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.variants { display: grid; grid-template-columns: 1fr 1fr 1fr 0.9fr; gap: 20px; align-items: end; }
+.variant { margin: 0; display: grid; gap: 12px; }
+.variant picture { display: block; border-radius: var(--r); overflow: hidden; background: var(--mist); box-shadow: 0 1px 0 var(--line); }
+.variant img { width: 100%; height: auto; display: block; }
+.variant figcaption { display: grid; gap: 4px; min-height: 3.2em; }
+@media (max-width: 980px) {
+  .reels { gap: 20px; }
+  .variants { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+}
+@media (max-width: 620px) {
+  .reels { max-width: none; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; padding-bottom: 6px; margin-inline: -20px; padding-inline: 20px; scroll-padding-inline: 20px; scrollbar-width: none; }
+  .reel { scroll-snap-align: start; }
+  .variants { gap: 16px 12px; }
+}
+.lifestyle { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.ls { margin: 0; display: grid; gap: 12px; align-content: start; }
+.ls video { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r); background: var(--mist); display: block; }
+.ls figcaption { display: grid; gap: 4px; }
+@media (max-width: 980px) { .lifestyle { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) { .lifestyle { gap: 16px 12px; } }
