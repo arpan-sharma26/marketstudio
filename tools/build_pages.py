@@ -56,10 +56,24 @@ CREATIVE_VARIANTS = [
        alt="Full-screen story ad for the same serum with the line Light as water and a Shop nourish button."),
 ]
 
+def INCLUDED_PROV(where):
+    return [
+      ("AI receptionists and lead follow-up", "Phone, chat and email agents that answer questions, book appointments and follow up with every lead."),
+      ("Business automation", "Invoices, documents, CRM updates and reporting handled automatically, with your team checking what matters."),
+      ("AI creative production", "Promotional videos, reels, product commercials and ad variations on a monthly plan."),
+      ("Virtual product photography", "Studio and lifestyle product images made from basic photos, for Shopify, Amazon, ads and social."),
+      ("Performance marketing", f"Google, Meta and YouTube ads aimed at the {where} and postal codes you serve."),
+      ("Local SEO and AI search", "Google Business Profile, local pages and AI search work so you show up in Maps, search and AI answers."),
+    ]
+
+AI_NATIVE_FAQ = ("What does an AI-native agency mean?", "AI is built into how we work and what we deliver. We build AI systems that run parts of your business, and we use AI to plan, produce and optimize your creative and marketing, with people directing and reviewing everything.")
+PRICING_FAQ = ("How is pricing set?", "Each engagement starts with a free consultation. We then send a written plan with the scope and fees before anything starts.")
+
+
 PAGES = [
   dict(
     slug="calgary-digital-marketing-agency",
-    nav="Calgary marketing agency",
+    nav="Marketing in Calgary",
     title="Marketing Agency in Calgary, AB | Market Studio",
     desc="Looking for marketing in Calgary? Market Studio is a local Calgary marketing agency on 16 Ave NW: Google and Meta ads, local SEO, social media, websites and AI automation.",
     eyebrow="Calgary, Alberta",
@@ -464,16 +478,135 @@ PAGES = [
       ("Do you work with sellers in the US?", "Yes. We work with brands and sellers across Canada and the United States, entirely online."),
     ],
     related=["ai-creative-production", "meta-ads-agency", "web-design-calgary", "ai-business-automation"],
+  ),  dict(
+    slug="ai-agency-ontario",
+    nav="AI agency in Ontario",
+    title="AI Agency in Ontario | AI Automation, Creative & Marketing | Market Studio",
+    desc="Market Studio is an AI-native agency working with businesses across Ontario, from Toronto and Ottawa to Hamilton and London: AI automation, AI creative, product photography and marketing.",
+    eyebrow="Ontario",
+    h1="AI-native agency for Ontario businesses",
+    lede="We help Ontario businesses put AI to work: agents that answer customers and follow up on leads, automation that clears the paperwork, AI-produced video and product images, and marketing run the AI-native way. One team, one plan and one monthly report.",
+    cta="Book a free consultation",
+    local_eyebrow="Working across Ontario",
+    local_h2="AI and marketing for Ontario businesses",
+    local_paras=[
+      "Ontario businesses compete in some of the busiest markets in Canada. AI helps a lean team keep up: leads answered in minutes instead of hours, invoices and forms handled without manual data entry, and fresh ad creative every month without a new shoot.",
+      "We work with Ontario clients online. Discovery calls, approvals and monthly reporting all happen over video and email, and ads, local SEO and AI search are set up for the cities and regions you actually serve.",
+    ],
+    areas_k="Cities we work with",
+    areas=["Toronto", "Ottawa", "Mississauga", "Brampton", "Hamilton", "London", "Markham", "Vaughan", "Kitchener-Waterloo", "Windsor", "Oakville", "Burlington"],
+    local_visit="We work with Ontario businesses online from our Calgary office",
+    service_type="AI automation, AI creative production and digital marketing",
+    area="Province",
+    province="Ontario",
+    form="Not sure yet",
+    included_h2="What we do for Ontario businesses",
+    included=INCLUDED_PROV("Ontario cities"),
+    h2_fit="A good fit if you",
+    fit=["Run a growing business in the Greater Toronto Area, Ottawa or anywhere else in Ontario",
+         "Lose leads or calls when the team is busy or after hours",
+         "Spend hours each week on data entry, inbox triage or reports",
+         "Need more video and ad creative than your team can produce",
+         "Want one partner for AI, creative and marketing instead of several vendors"],
+    fit_note="Office in Calgary at Suite 207 - 918 16 Ave NW. We work with Ontario businesses online, and with clients across Canada and the US.",
+    faqs=[
+      ("Do you work with businesses in Ontario?", "Yes. We work with businesses across Ontario, including Toronto, Ottawa, Mississauga, Hamilton and London. Calls, approvals and reporting all happen online."),
+      ("Do you have an office in Ontario?", "No. Our office is in Calgary, and we work with Ontario clients online. Most of our work, from planning to monthly reports, is done remotely anyway."),
+      AI_NATIVE_FAQ,
+      ("Can you target ads and SEO to specific Ontario cities?", "Yes. We set up ads, local pages and your Google Business Profile for the cities, regions and postal codes you serve."),
+      PRICING_FAQ,
+    ],
+    related=["ai-business-automation", "ai-creative-production", "ai-search-optimization", "google-ads-agency"],
   ),
+  dict(
+    slug="ai-agency-british-columbia",
+    nav="AI agency in British Columbia",
+    title="AI Agency in British Columbia | AI Automation, Creative & Marketing | Market Studio",
+    desc="Market Studio is an AI-native agency working with businesses across British Columbia, from Vancouver and Surrey to Victoria and Kelowna: AI automation, AI creative, product photography and marketing.",
+    eyebrow="British Columbia",
+    h1="AI-native agency for British Columbia businesses",
+    lede="We help BC businesses put AI to work: agents that answer customers and follow up on leads, automation that clears the paperwork, AI-produced video and product images, and marketing run the AI-native way. One team, one plan and one monthly report.",
+    cta="Book a free consultation",
+    local_eyebrow="Working across BC",
+    local_h2="AI and marketing for British Columbia businesses",
+    local_paras=[
+      "From Metro Vancouver to Vancouver Island and the Okanagan, BC businesses often serve customers spread across very different markets. AI makes that easier to manage: faster replies, automatic follow-up, and creative you can adapt for each audience.",
+      "We work with BC clients online. Discovery calls, approvals and monthly reporting all happen over video and email, and ads, local SEO and AI search are set up for the communities you actually serve.",
+    ],
+    areas_k="Cities we work with",
+    areas=["Vancouver", "Surrey", "Burnaby", "Richmond", "Coquitlam", "North Vancouver", "Langley", "Abbotsford", "Victoria", "Nanaimo", "Kelowna", "Kamloops"],
+    local_visit="We work with BC businesses online from our Calgary office",
+    service_type="AI automation, AI creative production and digital marketing",
+    area="Province",
+    province="British Columbia",
+    form="Not sure yet",
+    included_h2="What we do for BC businesses",
+    included=INCLUDED_PROV("BC communities"),
+    h2_fit="A good fit if you",
+    fit=["Run a growing business in Metro Vancouver, on Vancouver Island, in the Okanagan or elsewhere in BC",
+         "Lose leads or calls when the team is busy or after hours",
+         "Sell products online and need better product images and ad creative",
+         "Spend hours each week on data entry, inbox triage or reports",
+         "Want one partner for AI, creative and marketing instead of several vendors"],
+    fit_note="Office in Calgary at Suite 207 - 918 16 Ave NW. We work with BC businesses online, and with clients across Canada and the US.",
+    faqs=[
+      ("Do you work with businesses in British Columbia?", "Yes. We work with businesses across BC, including Vancouver, Surrey, Burnaby, Victoria and Kelowna. Calls, approvals and reporting all happen online."),
+      ("Do you have an office in BC?", "No. Our office is in Calgary, and we work with BC clients online. Most of our work, from planning to monthly reports, is done remotely anyway."),
+      AI_NATIVE_FAQ,
+      ("Can you target ads and SEO to specific BC cities?", "Yes. We set up ads, local pages and your Google Business Profile for the cities, regions and postal codes you serve."),
+      PRICING_FAQ,
+    ],
+    related=["ai-business-automation", "ai-product-photography", "ai-search-optimization", "meta-ads-agency"],
+  ),
+  dict(
+    slug="ai-agency-alberta",
+    nav="AI agency in Alberta",
+    title="AI Agency in Alberta | AI Automation, Creative & Marketing | Market Studio",
+    desc="Market Studio is an AI-native agency with an office in Calgary, working with businesses across Alberta, from Edmonton to Red Deer and Lethbridge: AI automation, AI creative, product photography and marketing.",
+    eyebrow="Alberta",
+    h1="AI-native agency for Alberta businesses",
+    lede="We help Alberta businesses put AI to work: agents that answer customers and follow up on leads, automation that clears the paperwork, AI-produced video and product images, and marketing run the AI-native way. Our office is in Calgary, and we work with clients across the province.",
+    cta="Book a free consultation",
+    local_eyebrow="Working across Alberta",
+    local_h2="AI and marketing for Alberta businesses",
+    local_paras=[
+      "Alberta businesses, from trades and energy services to clinics, retailers and product brands, are often run by small teams doing a lot. AI takes on the repetitive work: answering common questions, following up on quotes, processing paperwork and pulling reports together.",
+      "Our office is in Calgary, so we can meet in person when it helps. Clients in Edmonton and the rest of the province work with us online, and ads, local SEO and AI search are set up for the communities you serve.",
+    ],
+    areas_k="Cities we work with",
+    areas=["Calgary", "Edmonton", "Red Deer", "Lethbridge", "St. Albert", "Airdrie", "Medicine Hat", "Grande Prairie", "Spruce Grove", "Okotoks", "Cochrane", "Canmore"],
+    service_type="AI automation, AI creative production and digital marketing",
+    area="Province",
+    province="Alberta",
+    form="Not sure yet",
+    included_h2="What we do for Alberta businesses",
+    included=INCLUDED_PROV("Alberta communities"),
+    h2_fit="A good fit if you",
+    fit=["Run a growing business in Calgary, Edmonton or anywhere else in Alberta",
+         "Lose leads or calls when the team is busy, on site or after hours",
+         "Spend hours each week on quotes, invoices, data entry or reports",
+         "Need more video and ad creative than your team can produce",
+         "Want one partner for AI, creative and marketing instead of several vendors"],
+    fit_note="Office in Calgary at Suite 207 - 918 16 Ave NW. We meet Alberta clients in person or online, and work with clients across Canada and the US.",
+    faqs=[
+      ("Do you work with businesses across Alberta?", "Yes. Our office is in Calgary, and we work with businesses across the province, including Edmonton, Red Deer, Lethbridge and Grande Prairie."),
+      ("Can we meet in person?", "Yes, at our Calgary office or at your business in the Calgary area. Clients elsewhere in Alberta usually meet with us online."),
+      AI_NATIVE_FAQ,
+      ("Can you target ads and SEO to specific Alberta cities?", "Yes. We set up ads, local pages and your Google Business Profile for the cities, regions and postal codes you serve."),
+      PRICING_FAQ,
+    ],
+    related=["ai-business-automation", "ai-creative-production", "calgary-digital-marketing-agency", "seo-calgary"],
+  ),
+
 ]
 
 BY_SLUG = {p["slug"]: p for p in PAGES}
-FORM_OPTIONS = ["Not sure yet", "Paid Advertising", "Social Media", "SEO", "AI Search (GEO & AEO)", "Content Creation",
-                "Branding", "Web Development", "Email & SMS Marketing", "AI & Automation", "AI for Business Operations", "AI Creative Production", "Virtual Product Photography", "Reviews & Reputation",
-                "AI Strategy & Training", "Analytics"]
+FORM_OPTIONS = ["Not sure yet", "AI for Business Operations", "AI & Automation", "AI Creative Production", "Virtual Product Photography",
+                "AI Strategy & Training", "AI Search (GEO & AEO)", "Paid Advertising", "Social Media", "SEO", "Content Creation",
+                "Branding", "Web Development", "Email & SMS Marketing", "Reviews & Reputation", "Analytics"]
 
-FOOTER_ORDER = ["ai-business-automation", "ai-creative-production", "ai-product-photography", "ai-automation-agency", "web-design-calgary", "meta-ads-agency", "google-ads-agency",
-                "seo-calgary", "ai-search-optimization", "social-media-marketing", "calgary-digital-marketing-agency"]
+FOOTER_ORDER = ["ai-business-automation", "ai-creative-production", "ai-product-photography", "ai-automation-agency", "ai-search-optimization", "meta-ads-agency", "google-ads-agency",
+                "seo-calgary", "social-media-marketing", "web-design-calgary", "ai-agency-ontario", "ai-agency-british-columbia", "ai-agency-alberta", "calgary-digital-marketing-agency"]
 
 DEFAULT_STEPS = [
   ("Audit", "We review what you have today and find the quickest wins."),
@@ -502,10 +635,10 @@ def header():
   <div class="wrap header-inner">
     <a href="/" class="brand" aria-label="Market Studio home"><img src="/assets/brand/market-studio-logo-color.svg" alt="market studio." width="230" height="28"></a>
     <nav class="nav" id="nav" aria-label="Main">
-      <a href="/#services">Services</a>
       <a href="/ai-business-automation/">AI automation</a>
       <a href="/ai-creative-production/">AI creative</a>
       <a href="/ai-product-photography/">Product photos</a>
+      <a href="/#marketing">Marketing</a>
       <a href="/#process">How we work</a>
       <a href="#contact" class="btn btn-small">Free consultation</a>
     </nav>
@@ -527,7 +660,7 @@ def footer(current=None):
   <div class="wrap footer-inner">
     <img src="/assets/brand/market-studio-logo-white.svg" alt="market studio." class="footer-logo" width="214" height="26" loading="lazy">
     <nav class="footer-nav" aria-label="Footer">
-      <a href="/#services">Services</a><a href="/#ai-department">AI department</a><a href="/#studios">What we do</a><a href="/#ai-search">AI search</a><a href="/#why">Why us</a><a href="/#who">Who we help</a><a href="/#process">How we work</a><a href="/#faq">FAQ</a><a href="#contact">Contact</a><a href="/privacy.html">Privacy</a>
+      <a href="/#ai-native">AI-native</a><a href="/#studios">What we do</a><a href="/#services">Services</a><a href="/#ai-department">AI department</a><a href="/#ai-search">AI search</a><a href="/#regions">Where we work</a><a href="/#why">Why us</a><a href="/#who">Who we help</a><a href="/#process">How we work</a><a href="/#faq">FAQ</a><a href="#contact">Contact</a><a href="/privacy.html">Privacy</a>
     </nav>
     <a class="social" href="https://www.instagram.com/marketstudiogroup/" target="_blank" rel="noopener" aria-label="Market Studio on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@marketstudiogroup</a>
     {footer_services(current)}
@@ -575,11 +708,14 @@ def schema(p):
             if p["area"] == "Calgary" else {"@type": "Country", "name": "Canada"})
     if p["area"] == "North America":
         area_list = [{"@type": "Country", "name": "Canada"}, {"@type": "Country", "name": "United States"}]
+    if p["area"] == "Province":
+        prov = {"@type": "AdministrativeArea", "name": p["province"], "containedInPlace": {"@type": "Country", "name": "Canada"}}
+        area_list = [prov] + [{"@type": "City", "name": a, "containedInPlace": {"@type": "AdministrativeArea", "name": p["province"]}} for a in p["areas"]]
     graph = [
       {"@type": "Service", "@id": url + "#service", "name": p["h1"], "serviceType": p["service_type"],
        "description": p["desc"], "url": url,
        "provider": {"@id": SITE + "/#business"},
-       "areaServed": area_list if p["area"] == "North America" else [area] if p["area"] == "Canada" else [area] + [{"@type": "City", "name": a} for a in p.get("areas", []) if not a.startswith(("Calgary", "Downtown"))] + [{"@type": "Country", "name": "Canada"}],
+       "areaServed": area_list if p["area"] in ("North America", "Province") else [area] if p["area"] == "Canada" else [area] + [{"@type": "City", "name": a} for a in p.get("areas", []) if not a.startswith(("Calgary", "Downtown"))] + [{"@type": "Country", "name": "Canada"}],
        "hasOfferCatalog": {"@type": "OfferCatalog", "name": p["h1"],
                            "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": t, "description": d}} for t, d in p["included"]]}},
       {"@type": "ProfessionalService", "@id": SITE + "/#business", "name": "Market Studio", "url": SITE + "/",
@@ -604,14 +740,14 @@ def local_section(p):
     return f"""  <section class="section section-mist section-tight local">
     <div class="wrap fit-inner">
       <div class="section-head">
-        <p class="eyebrow">Marketing in Calgary</p>
+        <p class="eyebrow">{e(p.get('local_eyebrow', 'Marketing in Calgary'))}</p>
         <h2>{e(p['local_h2'])}<span class="sq" aria-hidden="true"></span></h2>
       </div>
       <div class="local-body">
 {paras}
-        <p class="local-k">Areas we serve</p>
+        <p class="local-k">{e(p.get('areas_k', 'Areas we serve'))}</p>
         <ul class="tags areas">{areas}</ul>
-        <p class="local-visit"><a href="https://www.google.com/maps/search/?api=1&amp;query=Suite+207+918+16+Ave+NW+Calgary+AB+T2M+0K3" target="_blank" rel="noopener">Suite 207 - 918 16 Ave NW, Calgary, AB T2M 0K3</a> · <a href="tel:+16473131074">(647) 313-1074</a></p>
+        <p class="local-visit">{e(p['local_visit']) + ' · ' if p.get('local_visit') else ''}<a href="https://www.google.com/maps/search/?api=1&amp;query=Suite+207+918+16+Ave+NW+Calgary+AB+T2M+0K3" target="_blank" rel="noopener">Suite 207 - 918 16 Ave NW, Calgary, AB T2M 0K3</a> · <a href="tel:+16473131074">(647) 313-1074</a></p>
       </div>
     </div>
   </section>
