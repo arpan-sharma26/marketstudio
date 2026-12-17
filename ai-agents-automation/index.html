@@ -196,8 +196,9 @@
 </header>
 
 <main id="top">
-  <section class="page-hero">
+  <section class="page-hero page-hero-media page-hero-demo">
     <div class="wrap">
+      <div class="hero-text">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">AI agents, bots &amp; automation</span></nav>
       <p class="eyebrow">Agents, bots and automation</p>
       <h1>AI agents, bots and automation for any task<span class="sq" aria-hidden="true"></span></h1>
@@ -206,23 +207,76 @@
         <a href="#contact" class="btn">Book a free automation consultation</a>
         <a href="tel:+16473131074" class="btn btn-ghost">Call (647) 313-1074</a>
       </div>
+      </div>
+      <div class="chat" id="agentDemo">
+        <div class="chat-head">
+          <span class="chat-avatar" aria-hidden="true">N</span>
+          <div><p class="chat-name">Northside Clinic</p><p class="chat-sub">AI assistant · online</p></div>
+          <span class="chat-badge">Demo</span>
+        </div>
+        <div class="chat-log" id="chatLog" aria-live="polite"></div>
+        <div class="chat-opts" id="chatOpts"></div>
+        <p class="chat-note">Try it. Scripted demo for a fictional clinic.</p>
+      </div>
     </div>
   </section>
 
-  <section class="section section-tight">
+  <section class="section section-tight" id="examples">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">What's included</p>
-        <h2>What we build<span class="sq" aria-hidden="true"></span></h2>
+        <p class="eyebrow">What they do</p>
+        <h2>Agents at work<span class="sq" aria-hidden="true"></span></h2>
       </div>
-      <ul class="incs">
-        <li class="inc"><h3>AI receptionists and voice agents</h3><p>Agents that answer calls, book appointments, take messages and pass anything complex to your team.</p></li>
-        <li class="inc"><h3>Chatbots and customer service agents</h3><p>Website, social and messaging bots that answer questions, capture leads and resolve common requests.</p></li>
-        <li class="inc"><h3>Sales and lead agents</h3><p>Leads qualified, followed up and booked automatically, with your CRM kept up to date.</p></li>
-        <li class="inc"><h3>Document and invoice processing</h3><p>Invoices, receipts, forms and contracts read, checked and entered where they belong.</p></li>
-        <li class="inc"><h3>Workflow and process automation</h3><p>Multi-step processes across email, spreadsheets, CRMs and apps, run automatically with approvals where needed.</p></li>
-        <li class="inc"><h3>Internal agents and assistants</h3><p>Custom assistants that draft, summarize, research, schedule and report for your team.</p></li>
-      </ul>
+      <div class="mocks">
+        <figure class="mock">
+          <div class="mock-ui">
+            <p class="mk-k"><span class="mk-live"></span>Incoming call · 7:42 pm</p>
+            <p class="mk-bubble">Hi, can I book a cleaning this week?</p>
+            <p class="mk-bubble mk-bot">Sure. Thursday at 10:30 works. Shall I book it?</p>
+            <p class="mk-done">Booked · Thu 10:30</p>
+          </div>
+          <figcaption>Calls</figcaption>
+        </figure>
+        <figure class="mock">
+          <div class="mock-ui">
+            <p class="mk-k"><span class="mk-live"></span>New lead · website form</p>
+            <ul class="mk-steps"><li>Reply sent</li><li>Lead qualified</li><li>Added to CRM</li></ul>
+            <p class="mk-done">Call booked</p>
+          </div>
+          <figcaption>Leads</figcaption>
+        </figure>
+        <figure class="mock">
+          <div class="mock-ui">
+            <p class="mk-k"><span class="mk-live"></span>invoice_2048.pdf</p>
+            <dl class="mk-fields"><div><dt>Vendor</dt><dd>Harbour Supply</dd></div><div><dt>Total</dt><dd>$1,240.00</dd></div><div><dt>Due</dt><dd>Jan 15</dd></div></dl>
+            <p class="mk-done">Entered in accounting</p>
+          </div>
+          <figcaption>Invoices</figcaption>
+        </figure>
+        <figure class="mock">
+          <div class="mock-ui">
+            <p class="mk-k"><span class="mk-live"></span>Monday report</p>
+            <div class="mk-bars" aria-hidden="true"><i style="--h:45%"></i><i style="--h:62%"></i><i style="--h:54%"></i><i style="--h:78%"></i><i style="--h:70%"></i><i style="--h:88%"></i></div>
+            <p class="mk-done">Sent to the team</p>
+          </div>
+          <figcaption>Reports</figcaption>
+        </figure>
+      </div>
+      <p class="samples-note">Illustrations. Names and numbers are made up.</p>
+    </div>
+  </section>
+
+  <section class="section section-mist section-tight" id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">How it works</p>
+        <h2>Something happens. The agent handles it.<span class="sq" aria-hidden="true"></span></h2>
+      </div>
+      <ol class="flow">
+        <li><p class="flow-k">Trigger</p><h3>A call, email, form or file arrives</h3></li>
+        <li><p class="flow-k">Agent</p><h3>Reads it, decides, takes action</h3></li>
+        <li><p class="flow-k">Result</p><h3>Booked, filed or followed up, and your team is told</h3></li>
+      </ol>
     </div>
   </section>
 
@@ -272,7 +326,7 @@
     <div class="wrap contact-inner">
       <div class="contact-copy">
         <p class="eyebrow">Let's talk</p>
-        <h2>Book a free consultation<span class="sq" aria-hidden="true"></span></h2>
+        <h2>Have a task in mind? Book a call.<span class="sq" aria-hidden="true"></span></h2>
         <p>Tell us what you need. We reply within one business day.</p>
         <dl class="contact-list">
           <div><dt>Email</dt><dd><a href="mailto:hello.marketstudio@gmail.com">hello.marketstudio@gmail.com</a></dd></div>
@@ -314,5 +368,6 @@
 </footer>
 
 <script src="/script.js" defer></script>
+<script src="/assets/agent-demo.js" defer></script>
 </body>
 </html>
