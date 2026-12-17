@@ -1,6 +1,6 @@
 # Market Studio
 
-> Market Studio is an AI-native agency with an office in Calgary, Alberta, working with businesses and marketing agencies in Ontario, British Columbia, Alberta, the rest of Canada and the United States. AI shapes every service: it works as an outsourced AI department (AI receptionists and customer service agents, lead follow-up, invoice and document processing, CRM automation, internal knowledge assistants, automated reporting, legacy software integrations), an AI creative production studio (promotional videos and reels, product commercials, motion graphics, ad variations, branded social content on monthly plans), a virtual product photography studio (commercial product images from basic photos for jewellery, fashion, cosmetics, furniture, food and beverage brands and Amazon and Shopify sellers), and an AI-powered marketing team (AI search optimization, Google, Meta and YouTube ads, SEO, social media, branding, web design, email and SMS, reviews and analytics), plus AI strategy and team training.
+> Market Studio works with businesses and agencies in Ontario, British Columbia, Alberta, the rest of Canada and the United States, from an office in Calgary, Alberta. It has three equal focus areas: (1) integrating AI and automation into businesses in any industry (AI audits and roadmaps, integration with existing software, automated workflows, internal knowledge assistants, automated reporting, team training and ongoing support, working as an outsourced AI department); (2) full end-to-end marketing (strategy, branding, AI creative production, virtual product photography, Google, Meta and YouTube ads, SEO, AI search optimization, social media, email and SMS, websites and reporting); and (3) building AI agents, bots and process automation for any task (AI receptionists and voice agents, chatbots and customer service agents, sales and lead agents, document and invoice processing, workflow automation and custom internal agents).
 
 Address: Suite 207 - 918 16 Ave NW, Calgary, AB T2M 0K3, Canada
 Phone: (647) 313-1074
@@ -8,25 +8,30 @@ Email: hello.marketstudio@gmail.com
 Website: https://www.marketstudio.ca/
 Instagram: https://www.instagram.com/marketstudiogroup/
 
-## Services
+## Focus areas
 
-- [Digital marketing agency in Calgary](https://www.marketstudio.ca/calgary-digital-marketing-agency/): Market Studio is a Calgary digital marketing agency for small and growing businesses: Google and Meta ads, SEO, social media, websites and AI automation, run by one team.
+- [AI integration and automation for any business](https://www.marketstudio.ca/ai-business-automation/): AI audits and roadmaps, integration with existing software, automated workflows, knowledge assistants, reporting, training and ongoing support, for businesses in any industry.
+- [End-to-end marketing](https://www.marketstudio.ca/end-to-end-marketing/): Strategy, branding, content and AI creative, product photography, paid ads, SEO, AI search, social media, email, websites and reporting, from one team.
+- [AI agents, bots and process automation](https://www.marketstudio.ca/ai-agents-automation/): Custom AI receptionists, voice agents, chatbots, sales and lead agents, document processing and workflow automation for any task.
+
+## Marketing services
+
+- [Marketing in Calgary](https://www.marketstudio.ca/calgary-digital-marketing-agency/): Local marketing for Calgary businesses: Google and Meta ads, local SEO, social media and websites, with in-person meetings at our 16 Ave NW office.
 - [Meta Ads agency for Facebook and Instagram](https://www.marketstudio.ca/meta-ads-agency/): Facebook and Instagram ads management for Canadian businesses. Market Studio plans, builds, tracks and tunes Meta Ads campaigns from our Calgary office.
 - [Google Ads management in Calgary and across Canada](https://www.marketstudio.ca/google-ads-agency/): Google Ads and YouTube Ads management for Canadian businesses. Search, Performance Max and local campaigns with call and form tracking, run from Calgary.
 - [SEO and local SEO in Calgary](https://www.marketstudio.ca/seo-calgary/): Local SEO in Calgary and SEO for businesses across Canada: Google Business Profile, on-page and technical SEO, local listings and reviews, with monthly reporting.
 - [GEO and AEO agency for Canadian businesses](https://www.marketstudio.ca/ai-search-optimization/): Generative engine optimization (GEO) and answer engine optimization (AEO) for Canadian businesses. Get found and recommended by ChatGPT, Gemini, Perplexity and AI Overviews.
 - [Social media marketing agency in Calgary](https://www.marketstudio.ca/social-media-marketing/): Social media management for Calgary and Canadian businesses: content calendars, Reels, graphics and community management for Instagram, Facebook and more.
 - [Web design and landing pages in Calgary](https://www.marketstudio.ca/web-design-calgary/): Website design and landing pages for Calgary and Canadian small businesses. Fast, mobile-friendly sites built for SEO and conversions, with tracking set up.
-- [AI marketing and automation for Canadian businesses](https://www.marketstudio.ca/ai-automation-agency/): AI chatbots, AI agents and CRM automation for Canadian small businesses. Answer leads instantly, follow up automatically and get practical AI training for your team.
-- [Your outsourced AI department](https://www.marketstudio.ca/ai-business-automation/): Market Studio is the outsourced AI department for Canadian small and medium-sized businesses: AI receptionists, document processing, CRM automation, knowledge assistants, reporting and integrations.
+- [AI marketing automation](https://www.marketstudio.ca/ai-automation-agency/): Lead replies, CRM workflows, email and SMS follow-up and review requests for Canadian small businesses.
 - [AI creative production for brands and agencies](https://www.marketstudio.ca/ai-creative-production/): Promotional videos, reels, product commercials, motion graphics, ad variations and branded social content on a monthly plan, for businesses and marketing agencies in Canada and the US.
 - [Virtual product photography studio](https://www.marketstudio.ca/ai-product-photography/): Send basic product photos and get studio shots, lifestyle scenes and marketplace-ready images for Shopify, Amazon, ads and social.
 
 ## Where we work
 
-- [AI agency in Ontario](https://www.marketstudio.ca/ai-agency-ontario/): AI automation, AI creative, product photography and marketing for businesses across Ontario, including Toronto, Ottawa, Mississauga, Hamilton and London. Work is done online from the Calgary office.
-- [AI agency in British Columbia](https://www.marketstudio.ca/ai-agency-british-columbia/): AI automation, AI creative, product photography and marketing for businesses across BC, including Vancouver, Surrey, Burnaby, Victoria and Kelowna. Work is done online from the Calgary office.
-- [AI agency in Alberta](https://www.marketstudio.ca/ai-agency-alberta/): AI automation, AI creative, product photography and marketing for businesses across Alberta, including Calgary, Edmonton, Red Deer and Lethbridge.
+- [AI agency in Ontario](https://www.marketstudio.ca/ai-agency-ontario/): AI integration, end-to-end marketing and AI agents and automation for businesses across Ontario, including Toronto, Ottawa, Mississauga, Hamilton and London. Work is done online from the Calgary office.
+- [AI agency in British Columbia](https://www.marketstudio.ca/ai-agency-british-columbia/): AI integration, end-to-end marketing and AI agents and automation for businesses across BC, including Vancouver, Surrey, Burnaby, Victoria and Kelowna. Work is done online from the Calgary office.
+- [AI agency in Alberta](https://www.marketstudio.ca/ai-agency-alberta/): AI integration, end-to-end marketing and AI agents and automation for businesses across Alberta, including Calgary, Edmonton, Red Deer and Lethbridge.
 
 ## Other
 
