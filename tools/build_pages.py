@@ -700,6 +700,27 @@ PAGES = [
 ]
 
 BY_SLUG = {p["slug"]: p for p in PAGES}
+
+# Short hero lines shown on each page (the long "lede" text above is kept for reference only).
+SHORT_LEDE = {
+  "calgary-digital-marketing-agency": "Ads, SEO, social and websites for Calgary businesses, from our office on 16 Ave NW.",
+  "meta-ads-agency": "Facebook and Instagram ads that bring in leads, tracked and tuned every week.",
+  "google-ads-agency": "Calls and quote requests from people already searching for you.",
+  "seo-calgary": "Show up on Google and Google Maps when customers search for what you offer.",
+  "ai-search-optimization": "Get recommended when people ask ChatGPT, Gemini or Google's AI Overviews who to hire.",
+  "social-media-marketing": "Consistent content on Instagram, Facebook and more, without taking over your week.",
+  "web-design-calgary": "Fast, mobile-friendly websites and landing pages built to convert.",
+  "ai-automation-agency": "Fast replies to every lead, and follow-up that runs on its own.",
+  "ai-business-automation": "We find where AI saves your team time, build it into your tools and keep it running.",
+  "end-to-end-marketing": "Strategy, content, ads, search, social, email and web. One team, one plan.",
+  "ai-agents-automation": "Custom agents, chatbots and workflows that take repetitive work off your team.",
+  "ai-creative-production": "Videos, reels and ads every month, without a production crew.",
+  "ai-product-photography": "Send basic product photos. Get studio and lifestyle images back.",
+  "ai-agency-ontario": "AI integration, marketing and custom agents for Ontario businesses.",
+  "ai-agency-british-columbia": "AI integration, marketing and custom agents for BC businesses.",
+  "ai-agency-alberta": "AI integration, marketing and custom agents for Alberta businesses, from our Calgary office.",
+}
+MAX_FAQS = 4
 FORM_OPTIONS = ["Not sure yet", "AI Integration & Automation", "End-to-End Marketing", "AI Agents, Bots & Automation",
                 "AI Strategy & Training", "AI Creative Production", "Virtual Product Photography", "Paid Advertising", "SEO",
                 "AI Search (GEO & AEO)", "Social Media", "Branding", "Web Development", "Email & SMS Marketing", "Analytics"]
@@ -758,7 +779,7 @@ def footer(current=None):
   <div class="wrap footer-inner">
     <img src="/assets/brand/market-studio-logo-white.svg" alt="market studio." class="footer-logo" width="214" height="26" loading="lazy">
     <nav class="footer-nav" aria-label="Footer">
-      <a href="/#focus">What we do</a><a href="/#services">Services</a><a href="/#ai-integration">AI integration</a><a href="/#marketing">Marketing</a><a href="/#agents">Agents &amp; automation</a><a href="/#regions">Where we work</a><a href="/#why">Why us</a><a href="/#who">Who we help</a><a href="/#process">How we work</a><a href="/#faq">FAQ</a><a href="#contact">Contact</a><a href="/privacy.html">Privacy</a>
+      <a href="/#focus">What we do</a><a href="/#who">Who we help</a><a href="/#regions">Where we work</a><a href="/#process">How we work</a><a href="/#faq">FAQ</a><a href="#contact">Contact</a><a href="/privacy.html">Privacy</a>
     </nav>
     <a class="social" href="https://www.instagram.com/marketstudiogroup/" target="_blank" rel="noopener" aria-label="Market Studio on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@marketstudiogroup</a>
     {footer_services(current)}
@@ -826,7 +847,7 @@ def schema(p):
         *([{"@type": "ListItem", "position": 2, "name": BY_SLUG[p["parent"]]["nav"], "item": f"{SITE}/{p['parent']}/"}] if p.get("parent") else []),
         {"@type": "ListItem", "position": 3 if p.get("parent") else 2, "name": p["nav"], "item": url}]},
       {"@type": "FAQPage", "mainEntity": [
-        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p["faqs"]]},
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p["faqs"][:MAX_FAQS]]},
     ]
     return json.dumps({"@context": "https://schema.org", "@graph": graph}, indent=1, ensure_ascii=False)
 
@@ -834,7 +855,7 @@ def schema(p):
 def local_section(p):
     if not p.get("local_h2"):
         return ""
-    paras = "\n".join(f"        <p>{e(x)}</p>" for x in p["local_paras"])
+    paras = "\n".join(f"        <p>{e(x)}</p>" for x in p["local_paras"][:1])
     areas = "".join(f"<li>{e(a)}</li>" for a in p["areas"])
     return f"""  <section class="section section-mist section-tight local">
     <div class="wrap fit-inner">
@@ -969,19 +990,18 @@ def monthly_section(p):
     items = p.get("monthly")
     if not items:
         return ""
-    lis = "\n".join(f"          <li>{e(m)}</li>" for m in items)
+    lis = "\n".join(f"          <li>{e(m)}</li>" for m in items[:5])
     return f"""  <section class="section section-tight">
     <div class="wrap fit-inner">
       <div class="section-head">
         <p class="eyebrow">Monthly plan</p>
         <h2>{e(p['monthly_h2'])}<span class="sq" aria-hidden="true"></span></h2>
-        <p class="section-sub">{e(p['monthly_sub'])}</p>
       </div>
       <div>
         <ul class="fit">
 {lis}
         </ul>
-        <p class="fit-note">No fixed packages. We send a written proposal after a free consultation.</p>
+        <p class="fit-note">Sized to you after a free consultation.</p>
       </div>
     </div>
   </section>
@@ -1022,7 +1042,7 @@ def page(p):
     faqs = "\n".join(f"""        <details class="faq-item">
           <summary>{e(q)}</summary>
           <p>{e(a)}</p>
-        </details>""" for q, a in p["faqs"])
+        </details>""" for q, a in p["faqs"][:MAX_FAQS])
     steps = "\n".join(f"""        <li><span class="step-n">{i:02d}</span><h3>{e(t)}</h3><p>{e(d)}</p></li>""" for i, (t, d) in enumerate(p.get("steps", DEFAULT_STEPS), 1))
     rel = "\n".join(f"""        <a class="rel" href="/{r}/"><span class="rel-k">{e(BY_SLUG[r]['eyebrow'])}</span><span class="rel-t">{e(BY_SLUG[r]['h1'])}</span></a>""" for r in p["related"])
     return f"""<!doctype html>
@@ -1056,7 +1076,7 @@ def page(p):
 {'      <div class="hero-text">' + chr(10) if p.get('hero_clip') else ''}      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span>{crumb_parent(p)}<span aria-current="page">{e(p['nav'])}</span></nav>
       <p class="eyebrow">{e(p['eyebrow'])}</p>
       <h1>{e(p['h1'])}<span class="sq" aria-hidden="true"></span></h1>
-      <p class="lede">{e(p['lede'])}</p>
+      <p class="lede">{e(SHORT_LEDE[p['slug']])}</p>
       <div class="hero-ctas">
         <a href="#contact" class="btn">{e(p.get('cta', 'Book a free marketing audit'))}</a>
         <a href="tel:+16473131074" class="btn btn-ghost">Call (647) 313-1074</a>
@@ -1076,34 +1096,7 @@ def page(p):
     </div>
   </section>
 
-{monthly_section(p)}{hub_section(p)}  <section class="section{'' if p.get('hub') else ' section-mist'} section-tight">
-    <div class="wrap fit-inner">
-      <div class="section-head">
-        <p class="eyebrow">Fit</p>
-        <h2>{e(p['h2_fit'])}<span class="sq" aria-hidden="true"></span></h2>
-      </div>
-      <div>
-        <ul class="fit">
-{fit}
-        </ul>
-        <p class="fit-note">{e(p.get("fit_note", "Based in Calgary at Suite 207 - 918 16 Ave NW, working with businesses across Canada and the US."))}</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-tight">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">How we work</p>
-        <h2>{e(p.get('steps_h2', 'From first call to steady growth'))}<span class="sq" aria-hidden="true"></span></h2>
-      </div>
-      <ol class="steps">
-{steps}
-      </ol>
-    </div>
-  </section>
-
-  <section class="section section-mist section-tight" id="faq">
+{monthly_section(p)}{hub_section(p)}  <section class="section section-tight" id="faq">
     <div class="wrap faq-inner">
       <div class="section-head">
         <p class="eyebrow">Questions</p>
@@ -1127,7 +1120,7 @@ def page(p):
     </div>
   </section>
 
-  {contact(p['form'], p.get('contact_h2', 'Book a free consultation' if p.get('cta') else 'Get a free marketing audit'), p.get('contact_blurb', 'Tell us about your business and what you need. We will reply with ideas and what we would do first.' if p.get('cta') else 'Tell us about your business and goals. We will reply with where you are losing leads and what we would do first.'))}
+  {contact(p['form'], p.get('contact_h2', 'Book a free consultation' if p.get('cta') else 'Get a free marketing audit'), p.get('contact_blurb', 'Tell us what you need. We reply within one business day.'))}
 </main>
 
 {footer(p['slug'])}
