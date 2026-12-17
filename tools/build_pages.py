@@ -347,10 +347,12 @@ PAGES = [
     eyebrow="AI integration and automation",
     h1="AI and automation, built into your business",
     lede="Whatever your industry, AI can take hours out of your team's week. We find where it helps most, build it into the software and workflows you already use, train your team and keep it running, as your outsourced AI department.",
-    cta="Book a free AI consultation",
+    cta="Get a free AI audit",
     service_type="AI integration and business automation",
     area="North America",
     form="AI Integration & Automation",
+    integration_demo=True,
+    contact_h2="Not sure where AI fits? Get a free AI audit.",
     included_h2="How we bring AI into your business",
     included=[
       ("AI audit and roadmap", "We map how work gets done today and show where AI and automation save the most time, in order of impact."),
@@ -1166,6 +1168,88 @@ def agent_sections(p):
 """
 
 
+DAY_BEFORE = [("Inbox", "148 unread"), ("Orders", "Copied into a spreadsheet by hand"), ("Invoices", "6 unpaid, chased one by one"),
+              ("Calls", "4 missed after hours"), ("Report", "Friday afternoon, from scratch")]
+DAY_AFTER = [("Inbox", "Sorted. 12 need you"), ("Orders", "Synced to your books automatically"), ("Invoices", "Reminders sent"),
+             ("Calls", "Answered and booked"), ("Report", "Ready in your inbox")]
+INDUSTRIES = [
+  ("Clinic", ["Calls answered and appointments booked after hours", "Intake forms turned into patient records", "Reminders that cut no-shows"]),
+  ("Retail", ["Orders, stock and accounting kept in sync", "Product questions answered on chat", "A weekly sales summary in your inbox"]),
+  ("Trades", ["Calls and texts turned into booked quotes", "Quotes drafted from photos and notes", "Unpaid invoices chased automatically"]),
+  ("Real estate", ["Every listing inquiry answered in minutes", "Listing descriptions and posts drafted", "CRM updated after every showing"]),
+  ("Restaurant", ["Reservations and FAQs handled by chat", "Supplier invoices and food costs tracked", "Reviews answered in your voice"]),
+  ("Agency", ["Client reports pulled together automatically", "Briefs, copy and first drafts written faster", "Requests and approvals routed across tools"]),
+]
+TOOLS = ["Gmail", "Google Sheets", "Microsoft 365", "Shopify", "QuickBooks", "HubSpot", "Slack"]
+
+
+def integration_sections(p):
+    if not p.get("integration_demo"):
+        return ""
+    def day(rows, after):
+        lis = "".join(f'<li><span class="day-k">{e(k)}</span><span class="day-v">{e(v)}</span></li>' for k, v in rows)
+        tag = "With AI" if after else "Today"
+        return f'<div class="day {"day-after" if after else "day-before"}"><p class="day-head"><span>Monday, 9:00 am</span><span class="day-tag">{tag}</span></p><ul>{lis}</ul></div>'
+    tabs = "".join(f'<button type="button" role="tab" class="ind-tab" id="ind-t{i}" aria-controls="ind-p{i}" aria-selected="{"true" if i == 0 else "false"}">{e(n)}</button>' for i, (n, _) in enumerate(INDUSTRIES))
+    panels = "".join(f'<ul class="ind-panel" role="tabpanel" id="ind-p{i}" aria-labelledby="ind-t{i}"{"" if i == 0 else " hidden"}>' + "".join(f"<li>{e(x)}</li>" for x in ideas) + "</ul>" for i, (_, ideas) in enumerate(INDUSTRIES))
+    tools = "".join(f"<li>{e(t)}</li>" for t in TOOLS)
+    return f"""  <section class="section section-tight" id="before-after">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Before and after</p>
+        <h2>The same Monday, with AI built in<span class="sq" aria-hidden="true"></span></h2>
+      </div>
+      <div class="ba" style="--pos:50%">
+        {day(DAY_BEFORE, False)}
+        {day(DAY_AFTER, True)}
+        <span class="ba-line" aria-hidden="true"></span>
+        <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare a workday before and after AI">
+      </div>
+      <p class="samples-note">Drag to compare. Illustration.</p>
+    </div>
+  </section>
+
+  <section class="section section-mist section-tight" id="industries">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Any industry</p>
+        <h2>Pick yours<span class="sq" aria-hidden="true"></span></h2>
+      </div>
+      <div class="ind">
+        <div class="ind-tabs" role="tablist" aria-label="Industries">{tabs}</div>
+        {panels}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tight" id="tools">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Works with your tools</p>
+        <h2>No new software to learn<span class="sq" aria-hidden="true"></span></h2>
+      </div>
+      <ul class="tool-row">{tools}<li>and more</li></ul>
+      <p class="samples-note">Product names belong to their owners.</p>
+    </div>
+  </section>
+
+  <section class="section section-mist section-tight" id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">How it works</p>
+        <h2>Audit. Build. Support.<span class="sq" aria-hidden="true"></span></h2>
+      </div>
+      <ol class="flow">
+        <li><p class="flow-k">Audit</p><h3>We find where AI saves you the most time</h3></li>
+        <li><p class="flow-k">Build</p><h3>We build it into the tools you already use</h3></li>
+        <li><p class="flow-k">Support</p><h3>We train your team and keep it running</h3></li>
+      </ol>
+    </div>
+  </section>
+
+"""
+
+
 def monthly_section(p):
     items = p.get("monthly")
     if not items:
@@ -1278,7 +1362,7 @@ def page(p):
 {'      </div>' + chr(10) if p.get('hero_clip') or p.get('agent_demo') else ''}{hero_media(p)}{chat_demo(p)}    </div>
   </section>
 
-{work_section(p)}{agent_sections(p)}{samples_section(p)}{demos_section(p)}{local_section(p)}{'' if p.get('agent_demo') else included_block}{monthly_section(p)}{hub_section(p)}  <section class="section section-tight" id="faq">
+{work_section(p)}{agent_sections(p)}{integration_sections(p)}{samples_section(p)}{demos_section(p)}{local_section(p)}{'' if p.get('agent_demo') or p.get('integration_demo') else included_block}{monthly_section(p)}{hub_section(p)}  <section class="section section-tight" id="faq">
     <div class="wrap faq-inner">
       <div class="section-head">
         <p class="eyebrow">Questions</p>
@@ -1308,7 +1392,7 @@ def page(p):
 {footer(p['slug'])}
 
 <script src="/script.js" defer></script>
-{'<script src="/assets/agent-demo.js" defer></script>' + chr(10) if p.get('agent_demo') else ''}</body>
+{'<script src="/assets/agent-demo.js" defer></script>' + chr(10) if p.get('agent_demo') else ''}{'<script src="/assets/ai-integration.js" defer></script>' + chr(10) if p.get('integration_demo') else ''}</body>
 </html>
 """
 
