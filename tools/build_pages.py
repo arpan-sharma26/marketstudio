@@ -440,6 +440,8 @@ PAGES = [
     service_type="AI agent, chatbot and process automation development",
     area="North America",
     form="AI Agents, Bots & Automation",
+    agent_demo=True,
+    contact_h2="Have a task in mind? Book a call.",
     included_h2="What we build",
     included=[
       ("AI receptionists and voice agents", "Agents that answer calls, book appointments, take messages and pass anything complex to your team."),
@@ -1080,6 +1082,90 @@ def home_work_section():
 """
 
 
+def chat_demo(p):
+    if not p.get("agent_demo"):
+        return ""
+    return """      <div class="chat" id="agentDemo">
+        <div class="chat-head">
+          <span class="chat-avatar" aria-hidden="true">N</span>
+          <div><p class="chat-name">Northside Clinic</p><p class="chat-sub">AI assistant · online</p></div>
+          <span class="chat-badge">Demo</span>
+        </div>
+        <div class="chat-log" id="chatLog" aria-live="polite"></div>
+        <div class="chat-opts" id="chatOpts"></div>
+        <p class="chat-note">Try it. Scripted demo for a fictional clinic.</p>
+      </div>
+"""
+
+
+MOCKS = """        <figure class="mock">
+          <div class="mock-ui">
+            <p class="mk-k"><span class="mk-live"></span>Incoming call · 7:42 pm</p>
+            <p class="mk-bubble">Hi, can I book a cleaning this week?</p>
+            <p class="mk-bubble mk-bot">Sure. Thursday at 10:30 works. Shall I book it?</p>
+            <p class="mk-done">Booked · Thu 10:30</p>
+          </div>
+          <figcaption>Calls</figcaption>
+        </figure>
+        <figure class="mock">
+          <div class="mock-ui">
+            <p class="mk-k"><span class="mk-live"></span>New lead · website form</p>
+            <ul class="mk-steps"><li>Reply sent</li><li>Lead qualified</li><li>Added to CRM</li></ul>
+            <p class="mk-done">Call booked</p>
+          </div>
+          <figcaption>Leads</figcaption>
+        </figure>
+        <figure class="mock">
+          <div class="mock-ui">
+            <p class="mk-k"><span class="mk-live"></span>invoice_2048.pdf</p>
+            <dl class="mk-fields"><div><dt>Vendor</dt><dd>Harbour Supply</dd></div><div><dt>Total</dt><dd>$1,240.00</dd></div><div><dt>Due</dt><dd>Jan 15</dd></div></dl>
+            <p class="mk-done">Entered in accounting</p>
+          </div>
+          <figcaption>Invoices</figcaption>
+        </figure>
+        <figure class="mock">
+          <div class="mock-ui">
+            <p class="mk-k"><span class="mk-live"></span>Monday report</p>
+            <div class="mk-bars" aria-hidden="true"><i style="--h:45%"></i><i style="--h:62%"></i><i style="--h:54%"></i><i style="--h:78%"></i><i style="--h:70%"></i><i style="--h:88%"></i></div>
+            <p class="mk-done">Sent to the team</p>
+          </div>
+          <figcaption>Reports</figcaption>
+        </figure>"""
+
+
+def agent_sections(p):
+    if not p.get("agent_demo"):
+        return ""
+    return f"""  <section class="section section-tight" id="examples">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">What they do</p>
+        <h2>Agents at work<span class="sq" aria-hidden="true"></span></h2>
+      </div>
+      <div class="mocks">
+{MOCKS}
+      </div>
+      <p class="samples-note">Illustrations. Names and numbers are made up.</p>
+    </div>
+  </section>
+
+  <section class="section section-mist section-tight" id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">How it works</p>
+        <h2>Something happens. The agent handles it.<span class="sq" aria-hidden="true"></span></h2>
+      </div>
+      <ol class="flow">
+        <li><p class="flow-k">Trigger</p><h3>A call, email, form or file arrives</h3></li>
+        <li><p class="flow-k">Agent</p><h3>Reads it, decides, takes action</h3></li>
+        <li><p class="flow-k">Result</p><h3>Booked, filed or followed up, and your team is told</h3></li>
+      </ol>
+    </div>
+  </section>
+
+"""
+
+
 def monthly_section(p):
     items = p.get("monthly")
     if not items:
@@ -1132,6 +1218,20 @@ def hub_section(p):
 def page(p):
     url = f"{SITE}/{p['slug']}/"
     inc = "\n".join(f"""        <li class="inc"><h3>{e(t)}</h3><p>{e(d)}</p></li>""" for t, d in p["included"])
+    included_block = f"""  <section class="section section-tight">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">What's included</p>
+        <h2>{e(p.get('included_h2', 'What we do for you'))}<span class="sq" aria-hidden="true"></span></h2>
+      </div>
+      <ul class="incs">
+{inc}
+      </ul>
+    </div>
+  </section>
+
+"""
+    inc = "\n".join(f"""        <li class="inc"><h3>{e(t)}</h3><p>{e(d)}</p></li>""" for t, d in p["included"])
     fit = "\n".join(f"          <li>{e(f)}</li>" for f in p["fit"])
     faqs = "\n".join(f"""        <details class="faq-item">
           <summary>{e(q)}</summary>
@@ -1165,9 +1265,9 @@ def page(p):
 {header()}
 
 <main id="top">
-  <section class="page-hero{' page-hero-media' if p.get('hero_clip') else ''}">
+  <section class="page-hero{' page-hero-media' if p.get('hero_clip') else ''}{' page-hero-media page-hero-demo' if p.get('agent_demo') else ''}">
     <div class="wrap">
-{'      <div class="hero-text">' + chr(10) if p.get('hero_clip') else ''}      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span>{crumb_parent(p)}<span aria-current="page">{e(p['nav'])}</span></nav>
+{'      <div class="hero-text">' + chr(10) if p.get('hero_clip') or p.get('agent_demo') else ''}      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span>{crumb_parent(p)}<span aria-current="page">{e(p['nav'])}</span></nav>
       <p class="eyebrow">{e(p['eyebrow'])}</p>
       <h1>{e(p['h1'])}<span class="sq" aria-hidden="true"></span></h1>
       <p class="lede">{e(SHORT_LEDE[p['slug']])}</p>
@@ -1175,22 +1275,10 @@ def page(p):
         <a href="#contact" class="btn">{e(p.get('cta', 'Book a free marketing audit'))}</a>
         <a href="tel:+16473131074" class="btn btn-ghost">Call (647) 313-1074</a>
       </div>
-{'      </div>' + chr(10) if p.get('hero_clip') else ''}{hero_media(p)}    </div>
+{'      </div>' + chr(10) if p.get('hero_clip') or p.get('agent_demo') else ''}{hero_media(p)}{chat_demo(p)}    </div>
   </section>
 
-{work_section(p)}{samples_section(p)}{demos_section(p)}{local_section(p)}  <section class="section section-tight">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">What's included</p>
-        <h2>{e(p.get('included_h2', 'What we do for you'))}<span class="sq" aria-hidden="true"></span></h2>
-      </div>
-      <ul class="incs">
-{inc}
-      </ul>
-    </div>
-  </section>
-
-{monthly_section(p)}{hub_section(p)}  <section class="section section-tight" id="faq">
+{work_section(p)}{agent_sections(p)}{samples_section(p)}{demos_section(p)}{local_section(p)}{'' if p.get('agent_demo') else included_block}{monthly_section(p)}{hub_section(p)}  <section class="section section-tight" id="faq">
     <div class="wrap faq-inner">
       <div class="section-head">
         <p class="eyebrow">Questions</p>
@@ -1220,7 +1308,7 @@ def page(p):
 {footer(p['slug'])}
 
 <script src="/script.js" defer></script>
-</body>
+{'<script src="/assets/agent-demo.js" defer></script>' + chr(10) if p.get('agent_demo') else ''}</body>
 </html>
 """
 
