@@ -58,21 +58,22 @@ CREATIVE_VARIANTS = [
 
 def INCLUDED_PROV(where):
     return [
-      ("AI receptionists and lead follow-up", "Phone, chat and email agents that answer questions, book appointments and follow up with every lead."),
-      ("Business automation", "Invoices, documents, CRM updates and reporting handled automatically, with your team checking what matters."),
-      ("AI creative production", "Promotional videos, reels, product commercials and ad variations on a monthly plan."),
-      ("Virtual product photography", "Studio and lifestyle product images made from basic photos, for Shopify, Amazon, ads and social."),
-      ("Performance marketing", f"Google, Meta and YouTube ads aimed at the {where} and postal codes you serve."),
-      ("Local SEO and AI search", "Google Business Profile, local pages and AI search work so you show up in Maps, search and AI answers."),
+      ("AI integration and automation", "We find where AI saves your team the most time and build it into the software and workflows you already use."),
+      ("AI strategy and training", "A practical AI roadmap for your business, hands-on training for your team and ongoing support."),
+      ("End-to-end marketing", f"Strategy, brand, content, ads, SEO, AI search, social and email, aimed at the {where} you serve."),
+      ("AI creative and product photography", "Videos, reels, ad variations and product images produced with AI and art-directed by people."),
+      ("AI agents and chatbots", "Receptionists, voice agents and chatbots that answer customers, book appointments and follow up on every lead."),
+      ("Process automation", "Invoices, documents, data entry and reporting handled automatically, with your team checking what matters."),
     ]
 
-AI_NATIVE_FAQ = ("What does an AI-native agency mean?", "AI is built into how we work and what we deliver. We build AI systems that run parts of your business, and we use AI to plan, produce and optimize your creative and marketing, with people directing and reviewing everything.")
+FOCUS_FAQ = ("What does Market Studio do?", "Three things, with equal focus: we integrate AI and automation into businesses in any industry, we run marketing end to end, and we build AI agents, bots and automations for any task. People set the strategy and review everything.")
 PRICING_FAQ = ("How is pricing set?", "Each engagement starts with a free consultation. We then send a written plan with the scope and fees before anything starts.")
 
 
 PAGES = [
   dict(
     slug="calgary-digital-marketing-agency",
+    parent="end-to-end-marketing",
     nav="Marketing in Calgary",
     title="Marketing Agency in Calgary, AB | Market Studio",
     desc="Looking for marketing in Calgary? Market Studio is a local Calgary marketing agency on 16 Ave NW: Google and Meta ads, local SEO, social media, websites and AI automation.",
@@ -113,6 +114,7 @@ PAGES = [
   ),
   dict(
     slug="meta-ads-agency",
+    parent="end-to-end-marketing",
     nav="Meta Ads",
     title="Meta Ads Agency Calgary & Canada | Facebook & Instagram Ads",
     desc="Facebook and Instagram ads management for Canadian businesses. Market Studio plans, builds, tracks and tunes Meta Ads campaigns from our Calgary office.",
@@ -145,6 +147,7 @@ PAGES = [
   ),
   dict(
     slug="google-ads-agency",
+    parent="end-to-end-marketing",
     nav="Google Ads",
     title="Google Ads Agency in Calgary & Canada | PPC Management",
     desc="Google Ads and YouTube Ads management for Canadian businesses. Search, Performance Max and local campaigns with call and form tracking, run from Calgary.",
@@ -176,6 +179,7 @@ PAGES = [
   ),
   dict(
     slug="seo-calgary",
+    parent="end-to-end-marketing",
     nav="SEO",
     title="SEO Company in Calgary | Local SEO & Google Business Profile",
     desc="Local SEO in Calgary and SEO for businesses across Canada: Google Business Profile, on-page and technical SEO, local listings and reviews, with monthly reporting.",
@@ -208,6 +212,7 @@ PAGES = [
   ),
   dict(
     slug="ai-search-optimization",
+    parent="end-to-end-marketing",
     nav="AI search (GEO & AEO)",
     title="GEO & AEO Agency in Canada | AI Search Optimization",
     desc="Generative engine optimization (GEO) and answer engine optimization (AEO) for Canadian businesses. Get found and recommended by ChatGPT, Gemini, Perplexity and AI Overviews.",
@@ -240,6 +245,7 @@ PAGES = [
   ),
   dict(
     slug="social-media-marketing",
+    parent="end-to-end-marketing",
     nav="Social media",
     title="Social Media Marketing Agency in Calgary | Market Studio",
     desc="Social media management for Calgary and Canadian businesses: content calendars, Reels, graphics and community management for Instagram, Facebook and more.",
@@ -271,6 +277,7 @@ PAGES = [
   ),
   dict(
     slug="web-design-calgary",
+    parent="end-to-end-marketing",
     nav="Web design",
     title="Web Design in Calgary | Small Business Websites | Market Studio",
     desc="Website design and landing pages for Calgary and Canadian small businesses. Fast, mobile-friendly sites built for SEO and conversions, with tracking set up.",
@@ -302,15 +309,16 @@ PAGES = [
   ),
   dict(
     slug="ai-automation-agency",
-    nav="AI & automation",
-    title="AI Marketing & Automation Agency in Canada | Market Studio",
-    desc="AI chatbots, AI agents and CRM automation for Canadian small businesses. Answer leads instantly, follow up automatically and get practical AI training for your team.",
-    eyebrow="AI and automation",
-    h1="AI marketing and automation for Canadian businesses",
+    nav="Marketing automation",
+    parent="end-to-end-marketing",
+    title="AI Marketing Automation Agency in Canada | Market Studio",
+    desc="AI marketing automation for Canadian small businesses: lead replies, CRM workflows, email and SMS follow-up and review requests, plus practical AI training for your marketing team.",
+    eyebrow="Marketing automation",
+    h1="AI marketing automation for Canadian businesses",
     lede="We set up AI chatbots, follow-up automation and CRM workflows so leads get a fast reply and your team spends less time on busywork. We also train your team to use AI in their marketing.",
     service_type="Marketing automation",
     area="Canada",
-    form="AI & Automation",
+    form="End-to-End Marketing",
     included=[
       ("AI chat and lead replies", "Website and social chat that answers common questions and books calls."),
       ("CRM automation", "New leads routed, tagged and followed up automatically."),
@@ -329,54 +337,144 @@ PAGES = [
       ("Which CRM do you work with?", "We work with the CRM you already use where possible, or recommend a simple one that fits your size."),
       ("Is our customer data safe?", "We set up tools with access limited to your team and follow Canadian privacy rules. See our privacy policy for details."),
     ],
-    related=["ai-business-automation", "ai-search-optimization", "meta-ads-agency", "social-media-marketing"],
+    related=["ai-agents-automation", "end-to-end-marketing", "ai-business-automation", "meta-ads-agency"],
   ),
   dict(
     slug="ai-business-automation",
-    nav="AI for business operations",
-    title="AI Automation for Small Business in Canada | Outsourced AI Department",
-    desc="Market Studio is the outsourced AI department for Canadian small and medium-sized businesses: AI receptionists, document processing, CRM automation, knowledge assistants, reporting and integrations.",
-    eyebrow="AI for business operations",
-    h1="Your outsourced AI department",
-    lede="Most small and medium-sized businesses can't justify hiring their own AI engineers. We design, build and look after practical AI systems for you: agents that answer customers, read documents, update your CRM, report on the numbers and connect the software you already run.",
+    nav="AI integration & automation",
+    title="AI Integration & Automation for Any Business | Market Studio",
+    desc="Market Studio integrates AI and automation into businesses in any industry across Canada and the US: AI audits and roadmaps, integration with your existing software, automated workflows, knowledge assistants, reporting, training and ongoing support.",
+    eyebrow="AI integration and automation",
+    h1="AI and automation, built into your business",
+    lede="Whatever your industry, AI can take hours out of your team's week. We find where it helps most, build it into the software and workflows you already use, train your team and keep it running, as your outsourced AI department.",
     cta="Book a free AI consultation",
-    service_type="AI business automation",
-    area="Canada",
-    form="AI for Business Operations",
-    included_h2="AI systems we build and support",
+    service_type="AI integration and business automation",
+    area="North America",
+    form="AI Integration & Automation",
+    included_h2="How we bring AI into your business",
     included=[
-      ("AI receptionists and customer service agents", "Phone, chat and email agents that answer common questions, book appointments and hand anything complex to your team."),
-      ("Invoice and document processing", "Invoices, receipts, forms and contracts read, checked and entered into your accounting or records system."),
-      ("CRM and lead management automation", "Leads captured, qualified, routed and followed up automatically, with your CRM kept up to date."),
-      ("Internal knowledge assistants", "A private assistant trained on your policies, manuals and files, so staff get answers in seconds."),
+      ("AI audit and roadmap", "We map how work gets done today and show where AI and automation save the most time, in order of impact."),
+      ("Integration with your existing software", "AI connected to your CRM, accounting, scheduling, Google Workspace or Microsoft 365, and to older systems through APIs, exports or email."),
+      ("Automated workflows", "Data entry, approvals, follow-ups and handoffs between tools handled automatically, with people checking what matters."),
+      ("Internal knowledge assistants", "A private assistant that knows your policies, manuals and files, so staff get answers in seconds."),
       ("Automated business reporting", "Sales, operations and marketing numbers pulled together into scheduled reports and plain summaries."),
-      ("Legacy software integrations", "Older systems connected to modern AI tools, so data moves between them without copy and paste."),
+      ("Training and ongoing support", "Hands-on training and simple usage guidelines for your team, plus monthly support to maintain and improve what we build."),
     ],
     h2_fit="A good fit if you",
-    fit=["Spend hours each week on data entry, inbox triage or copy and paste",
-         "Miss calls, chats or leads after hours or when the team is busy",
+    fit=["Run a business in any industry, from clinics, trades and professional firms to retail, e-commerce, logistics and manufacturing",
+         "Spend hours each week on data entry, inbox triage or copy and paste",
          "Run older software that does not talk to your newer tools",
          "Want to use AI but cannot justify a full-time AI engineer",
          "Need someone to keep your AI systems running and improving after launch"],
-    steps_h2="From first conversation to a system that runs",
+    steps_h2="From first conversation to AI that runs",
     steps=[
       ("Discover", "We map the work your team repeats and find where AI saves the most time."),
       ("Design", "A written plan with the workflows, tools, data access and scope, agreed before any build."),
-      ("Build", "We build, test with real examples and train your team before anything goes live."),
+      ("Integrate", "We build, connect and test with real examples, and train your team before anything goes live."),
       ("Support", "Ongoing monitoring, maintenance and improvements as your business changes."),
     ],
     faqs=[
-      ("What does an outsourced AI department do?", "We act as your in-house AI team without the hiring. We find the processes worth automating, build the AI agents and integrations, train your staff and keep everything maintained."),
+      ("Which industries do you work with?", "Any business where people repeat the same work every week, from clinics, trades and professional firms to retailers, e-commerce brands, logistics and manufacturing. The tools change by industry; the approach stays the same."),
+      ("What does an outsourced AI department do?", "We act as your in-house AI team without the hiring. We find the processes worth automating, integrate AI into your tools, train your staff and keep everything maintained."),
       ("Do we need technical staff to work with you?", "No. We handle the design, build and upkeep. Your team only needs to tell us how the work is done today and test what we build."),
       ("Can AI connect to our older software?", "Often, yes. We connect through the software's API, its exports and imports, a database or email. Where none of those exist, we look at other options and tell you plainly what is possible."),
-      ("Will an AI receptionist replace our staff?", "It takes the repetitive calls and messages so your team can focus on customers who need a person. Anything complex or sensitive is passed to your staff."),
+      ("How is this different from your AI agents and bots service?", "AI integration looks at your whole business and builds AI into how it already runs. Our agents and bots service builds a specific agent or automation for a specific task. Many clients use both."),
       ("How is pricing set?", "Each project starts with a free consultation. We then send a written quote for the build and, if you want it, a monthly plan for support and maintenance."),
       ("Is our business data kept private?", "We limit access to what each system needs, prefer tools that do not train on your data, and follow Canadian privacy law. See our privacy policy for details."),
     ],
-    related=["ai-automation-agency", "ai-search-optimization", "web-design-calgary", "calgary-digital-marketing-agency"],
+    related=["ai-agents-automation", "end-to-end-marketing", "ai-automation-agency", "ai-search-optimization"],
+  ),
+  dict(
+    slug="end-to-end-marketing",
+    nav="End-to-end marketing",
+    title="End-to-End Marketing Agency for Canada & the US | Market Studio",
+    desc="Full-service, end-to-end marketing for businesses in Canada and the US: strategy, branding, content and AI creative, product photography, paid ads, SEO, AI search, social media, email, websites and reporting, from one team.",
+    eyebrow="End-to-end marketing",
+    h1="Marketing, handled end to end",
+    lede="From the plan to the monthly report, we run all of your marketing: strategy and brand, content and creative, ads, search, social, email and the website it all points to. One team owns the whole picture, so nothing falls between vendors.",
+    cta="Book a free marketing consultation",
+    service_type="Full-service digital marketing",
+    area="North America",
+    form="End-to-End Marketing",
+    included_h2="Everything your marketing needs",
+    included=[
+      ("Strategy and branding", "A clear plan for who you sell to, what you say and where you spend, and a brand identity that holds it together."),
+      ("Content and AI creative", "Videos, reels, product commercials, ad variations and social content, art-directed by people and produced with AI."),
+      ("Virtual product photography", "Studio and lifestyle product images made from basic photos, for your store, marketplaces and ads."),
+      ("Paid advertising", "Google, Meta, Instagram and YouTube campaigns, built, tracked and tuned every week."),
+      ("SEO and AI search", "Rank on Google and get recommended by ChatGPT, Gemini and AI Overviews, with local SEO and Google Business Profile."),
+      ("Social media", "Content calendars, posting and community management that keep your brand active."),
+      ("Email, SMS and reviews", "Campaigns, nurture sequences and review requests that bring customers back."),
+      ("Websites and landing pages", "Fast, mobile-friendly websites and landing pages built for search and conversions."),
+      ("Analytics and reporting", "Conversion tracking on every channel and a monthly report on what is working and what changes next."),
+    ],
+    hub_h2="Explore each part",
+    hub=["ai-creative-production", "ai-product-photography", "meta-ads-agency", "google-ads-agency", "seo-calgary",
+         "ai-search-optimization", "social-media-marketing", "web-design-calgary"],
+    h2_fit="A good fit if you",
+    fit=["Want one team to own your marketing instead of juggling freelancers and agencies",
+         "Do not have a marketing lead, or your team is stretched",
+         "Need content, ads and search working from the same plan",
+         "Want clear monthly reporting on leads, sales and spend",
+         "Sell in Canada, the US, or both"],
+    faqs=[
+      ("What does end-to-end marketing include?", "Everything from strategy and branding to content, ads, SEO, AI search, social media, email, your website and reporting. You can hand us all of it, or start with one channel and add more later."),
+      ("Do you make the content too?", "Yes. Our team writes, designs and produces videos, ads, social posts and product images, using AI tools with human art direction and review."),
+      ("Do we have to use every service?", "No. We recommend what fits your goals and budget, and many clients start with one or two channels."),
+      ("How do you report results?", "A monthly report on leads, sales, spend and what we are changing next, with a call to walk through it."),
+      PRICING_FAQ,
+      ("Do you work with businesses in the US?", "Yes. Our office is in Calgary and we work with businesses across Canada and the United States."),
+    ],
+    related=["ai-creative-production", "ai-product-photography", "ai-business-automation", "ai-agents-automation"],
+  ),
+  dict(
+    slug="ai-agents-automation",
+    nav="AI agents, bots & automation",
+    title="AI Agents, Chatbots & Process Automation | Market Studio",
+    desc="Custom AI agents, chatbots, voice agents and process automation for any task, built for businesses in Canada and the US. We design, build, test and maintain them for you.",
+    eyebrow="Agents, bots and automation",
+    h1="AI agents, bots and automation for any task",
+    lede="If a task is repetitive, rule-based or buried in an inbox, an agent can probably do it. We build custom AI agents, chatbots and automated workflows that answer customers, move data, process documents and run routine work, then keep them running.",
+    cta="Book a free automation consultation",
+    service_type="AI agent, chatbot and process automation development",
+    area="North America",
+    form="AI Agents, Bots & Automation",
+    included_h2="What we build",
+    included=[
+      ("AI receptionists and voice agents", "Agents that answer calls, book appointments, take messages and pass anything complex to your team."),
+      ("Chatbots and customer service agents", "Website, social and messaging bots that answer questions, capture leads and resolve common requests."),
+      ("Sales and lead agents", "Leads qualified, followed up and booked automatically, with your CRM kept up to date."),
+      ("Document and invoice processing", "Invoices, receipts, forms and contracts read, checked and entered where they belong."),
+      ("Workflow and process automation", "Multi-step processes across email, spreadsheets, CRMs and apps, run automatically with approvals where needed."),
+      ("Internal agents and assistants", "Custom assistants that draft, summarize, research, schedule and report for your team."),
+    ],
+    h2_fit="A good fit if you",
+    fit=["Have a task your team repeats every day or every week",
+         "Miss calls, chats or leads after hours or when the team is busy",
+         "Copy data between tools by hand",
+         "Want a custom agent or bot but do not have developers",
+         "Need it maintained and improved after launch"],
+    steps_h2="From a task to an agent that runs it",
+    steps=[
+      ("Map the task", "We walk through how the work is done today and where an agent saves the most time."),
+      ("Design", "A written scope with the workflow, tools, data access and where a person stays in the loop."),
+      ("Build and test", "We build the agent, test it on real examples and train your team before launch."),
+      ("Run and improve", "Monitoring, maintenance and improvements as your business and tools change."),
+    ],
+    faqs=[
+      ("What kinds of tasks can an AI agent handle?", "Most repetitive work with clear steps: answering common questions, booking, data entry, document processing, follow-ups, scheduling and reporting. We tell you plainly when a task still needs a person."),
+      ("What is the difference between a chatbot and an AI agent?", "A chatbot answers questions in a conversation. An agent can also take actions, like updating your CRM, sending a follow-up or filing a document, within limits you set."),
+      ("Which tools do you connect to?", "The tools you already use where possible, such as Google Workspace, Microsoft 365, CRMs, accounting software, phone systems, messaging apps and your website."),
+      ("Will an agent replace our staff?", "It takes the repetitive calls, messages and admin so your team can focus on work that needs a person. Anything complex or sensitive goes to your staff."),
+      ("Who looks after the agent after launch?", "We do, on a monthly support plan if you want one: monitoring, fixes, updates and improvements."),
+      ("Is our data kept private?", "We limit access to what each agent needs, prefer tools that do not train on your data, and follow Canadian privacy law. See our privacy policy for details."),
+      PRICING_FAQ,
+    ],
+    related=["ai-business-automation", "ai-automation-agency", "end-to-end-marketing", "web-design-calgary"],
   ),
   dict(
     slug="ai-creative-production",
+    parent="end-to-end-marketing",
     nav="AI creative production",
     title="AI Video & Ad Creative Production | Market Studio",
     desc="AI creative production for businesses and marketing agencies in Canada and the US: promotional videos, reels, product commercials, motion graphics, ad variations and branded social content, on a monthly plan.",
@@ -435,6 +533,7 @@ PAGES = [
   ),
   dict(
     slug="ai-product-photography",
+    parent="end-to-end-marketing",
     nav="Virtual product photography",
     title="Virtual Product Photography & AI Product Images | Market Studio",
     desc="Send basic photos of your products and get professional commercial images: studio shots, lifestyle scenes and marketplace-ready photos for Shopify, Amazon, ads and social. Canada and the US.",
@@ -481,11 +580,11 @@ PAGES = [
   ),  dict(
     slug="ai-agency-ontario",
     nav="AI agency in Ontario",
-    title="AI Agency in Ontario | AI Automation, Creative & Marketing | Market Studio",
-    desc="Market Studio is an AI-native agency working with businesses across Ontario, from Toronto and Ottawa to Hamilton and London: AI automation, AI creative, product photography and marketing.",
+    title="AI Agency in Ontario | AI Integration, Marketing & AI Agents | Market Studio",
+    desc="Market Studio is an AI and marketing agency working with businesses across Ontario, from Toronto and Ottawa to Hamilton and London: AI integration and automation, end-to-end marketing, and custom AI agents and bots.",
     eyebrow="Ontario",
-    h1="AI-native agency for Ontario businesses",
-    lede="We help Ontario businesses put AI to work: agents that answer customers and follow up on leads, automation that clears the paperwork, AI-produced video and product images, and marketing run the AI-native way. One team, one plan and one monthly report.",
+    h1="AI, marketing and automation for Ontario businesses",
+    lede="We help Ontario businesses grow in three ways: we integrate AI and automation into how you already work, run your marketing end to end, and build agents and bots that take repetitive tasks off your team. One team, one plan and one monthly report.",
     cta="Book a free consultation",
     local_eyebrow="Working across Ontario",
     local_h2="AI and marketing for Ontario businesses",
@@ -496,7 +595,7 @@ PAGES = [
     areas_k="Cities we work with",
     areas=["Toronto", "Ottawa", "Mississauga", "Brampton", "Hamilton", "London", "Markham", "Vaughan", "Kitchener-Waterloo", "Windsor", "Oakville", "Burlington"],
     local_visit="We work with Ontario businesses online from our Calgary office",
-    service_type="AI automation, AI creative production and digital marketing",
+    service_type="AI integration, digital marketing and AI agent development",
     area="Province",
     province="Ontario",
     form="Not sure yet",
@@ -507,12 +606,12 @@ PAGES = [
          "Lose leads or calls when the team is busy or after hours",
          "Spend hours each week on data entry, inbox triage or reports",
          "Need more video and ad creative than your team can produce",
-         "Want one partner for AI, creative and marketing instead of several vendors"],
+         "Want one partner for AI, marketing and automation instead of several vendors"],
     fit_note="Office in Calgary at Suite 207 - 918 16 Ave NW. We work with Ontario businesses online, and with clients across Canada and the US.",
     faqs=[
       ("Do you work with businesses in Ontario?", "Yes. We work with businesses across Ontario, including Toronto, Ottawa, Mississauga, Hamilton and London. Calls, approvals and reporting all happen online."),
       ("Do you have an office in Ontario?", "No. Our office is in Calgary, and we work with Ontario clients online. Most of our work, from planning to monthly reports, is done remotely anyway."),
-      AI_NATIVE_FAQ,
+      FOCUS_FAQ,
       ("Can you target ads and SEO to specific Ontario cities?", "Yes. We set up ads, local pages and your Google Business Profile for the cities, regions and postal codes you serve."),
       PRICING_FAQ,
     ],
@@ -521,11 +620,11 @@ PAGES = [
   dict(
     slug="ai-agency-british-columbia",
     nav="AI agency in British Columbia",
-    title="AI Agency in British Columbia | AI Automation, Creative & Marketing | Market Studio",
-    desc="Market Studio is an AI-native agency working with businesses across British Columbia, from Vancouver and Surrey to Victoria and Kelowna: AI automation, AI creative, product photography and marketing.",
+    title="AI Agency in British Columbia | AI Integration, Marketing & AI Agents | Market Studio",
+    desc="Market Studio is an AI and marketing agency working with businesses across British Columbia, from Vancouver and Surrey to Victoria and Kelowna: AI integration and automation, end-to-end marketing, and custom AI agents and bots.",
     eyebrow="British Columbia",
-    h1="AI-native agency for British Columbia businesses",
-    lede="We help BC businesses put AI to work: agents that answer customers and follow up on leads, automation that clears the paperwork, AI-produced video and product images, and marketing run the AI-native way. One team, one plan and one monthly report.",
+    h1="AI, marketing and automation for British Columbia businesses",
+    lede="We help BC businesses grow in three ways: we integrate AI and automation into how you already work, run your marketing end to end, and build agents and bots that take repetitive tasks off your team. One team, one plan and one monthly report.",
     cta="Book a free consultation",
     local_eyebrow="Working across BC",
     local_h2="AI and marketing for British Columbia businesses",
@@ -536,7 +635,7 @@ PAGES = [
     areas_k="Cities we work with",
     areas=["Vancouver", "Surrey", "Burnaby", "Richmond", "Coquitlam", "North Vancouver", "Langley", "Abbotsford", "Victoria", "Nanaimo", "Kelowna", "Kamloops"],
     local_visit="We work with BC businesses online from our Calgary office",
-    service_type="AI automation, AI creative production and digital marketing",
+    service_type="AI integration, digital marketing and AI agent development",
     area="Province",
     province="British Columbia",
     form="Not sure yet",
@@ -547,12 +646,12 @@ PAGES = [
          "Lose leads or calls when the team is busy or after hours",
          "Sell products online and need better product images and ad creative",
          "Spend hours each week on data entry, inbox triage or reports",
-         "Want one partner for AI, creative and marketing instead of several vendors"],
+         "Want one partner for AI, marketing and automation instead of several vendors"],
     fit_note="Office in Calgary at Suite 207 - 918 16 Ave NW. We work with BC businesses online, and with clients across Canada and the US.",
     faqs=[
       ("Do you work with businesses in British Columbia?", "Yes. We work with businesses across BC, including Vancouver, Surrey, Burnaby, Victoria and Kelowna. Calls, approvals and reporting all happen online."),
       ("Do you have an office in BC?", "No. Our office is in Calgary, and we work with BC clients online. Most of our work, from planning to monthly reports, is done remotely anyway."),
-      AI_NATIVE_FAQ,
+      FOCUS_FAQ,
       ("Can you target ads and SEO to specific BC cities?", "Yes. We set up ads, local pages and your Google Business Profile for the cities, regions and postal codes you serve."),
       PRICING_FAQ,
     ],
@@ -561,11 +660,11 @@ PAGES = [
   dict(
     slug="ai-agency-alberta",
     nav="AI agency in Alberta",
-    title="AI Agency in Alberta | AI Automation, Creative & Marketing | Market Studio",
-    desc="Market Studio is an AI-native agency with an office in Calgary, working with businesses across Alberta, from Edmonton to Red Deer and Lethbridge: AI automation, AI creative, product photography and marketing.",
+    title="AI Agency in Alberta | AI Integration, Marketing & AI Agents | Market Studio",
+    desc="Market Studio is an AI and marketing agency with an office in Calgary, working with businesses across Alberta, from Edmonton to Red Deer and Lethbridge: AI integration and automation, end-to-end marketing, and custom AI agents and bots.",
     eyebrow="Alberta",
-    h1="AI-native agency for Alberta businesses",
-    lede="We help Alberta businesses put AI to work: agents that answer customers and follow up on leads, automation that clears the paperwork, AI-produced video and product images, and marketing run the AI-native way. Our office is in Calgary, and we work with clients across the province.",
+    h1="AI, marketing and automation for Alberta businesses",
+    lede="We help Alberta businesses grow in three ways: we integrate AI and automation into how you already work, run your marketing end to end, and build agents and bots that take repetitive tasks off your team. Our office is in Calgary, and we work with clients across the province.",
     cta="Book a free consultation",
     local_eyebrow="Working across Alberta",
     local_h2="AI and marketing for Alberta businesses",
@@ -575,7 +674,7 @@ PAGES = [
     ],
     areas_k="Cities we work with",
     areas=["Calgary", "Edmonton", "Red Deer", "Lethbridge", "St. Albert", "Airdrie", "Medicine Hat", "Grande Prairie", "Spruce Grove", "Okotoks", "Cochrane", "Canmore"],
-    service_type="AI automation, AI creative production and digital marketing",
+    service_type="AI integration, digital marketing and AI agent development",
     area="Province",
     province="Alberta",
     form="Not sure yet",
@@ -586,12 +685,12 @@ PAGES = [
          "Lose leads or calls when the team is busy, on site or after hours",
          "Spend hours each week on quotes, invoices, data entry or reports",
          "Need more video and ad creative than your team can produce",
-         "Want one partner for AI, creative and marketing instead of several vendors"],
+         "Want one partner for AI, marketing and automation instead of several vendors"],
     fit_note="Office in Calgary at Suite 207 - 918 16 Ave NW. We meet Alberta clients in person or online, and work with clients across Canada and the US.",
     faqs=[
       ("Do you work with businesses across Alberta?", "Yes. Our office is in Calgary, and we work with businesses across the province, including Edmonton, Red Deer, Lethbridge and Grande Prairie."),
       ("Can we meet in person?", "Yes, at our Calgary office or at your business in the Calgary area. Clients elsewhere in Alberta usually meet with us online."),
-      AI_NATIVE_FAQ,
+      FOCUS_FAQ,
       ("Can you target ads and SEO to specific Alberta cities?", "Yes. We set up ads, local pages and your Google Business Profile for the cities, regions and postal codes you serve."),
       PRICING_FAQ,
     ],
@@ -601,11 +700,11 @@ PAGES = [
 ]
 
 BY_SLUG = {p["slug"]: p for p in PAGES}
-FORM_OPTIONS = ["Not sure yet", "AI for Business Operations", "AI & Automation", "AI Creative Production", "Virtual Product Photography",
-                "AI Strategy & Training", "AI Search (GEO & AEO)", "Paid Advertising", "Social Media", "SEO", "Content Creation",
-                "Branding", "Web Development", "Email & SMS Marketing", "Reviews & Reputation", "Analytics"]
+FORM_OPTIONS = ["Not sure yet", "AI Integration & Automation", "End-to-End Marketing", "AI Agents, Bots & Automation",
+                "AI Strategy & Training", "AI Creative Production", "Virtual Product Photography", "Paid Advertising", "SEO",
+                "AI Search (GEO & AEO)", "Social Media", "Branding", "Web Development", "Email & SMS Marketing", "Analytics"]
 
-FOOTER_ORDER = ["ai-business-automation", "ai-creative-production", "ai-product-photography", "ai-automation-agency", "ai-search-optimization", "meta-ads-agency", "google-ads-agency",
+FOOTER_ORDER = ["ai-business-automation", "end-to-end-marketing", "ai-agents-automation", "ai-creative-production", "ai-product-photography", "ai-automation-agency", "ai-search-optimization", "meta-ads-agency", "google-ads-agency",
                 "seo-calgary", "social-media-marketing", "web-design-calgary", "ai-agency-ontario", "ai-agency-british-columbia", "ai-agency-alberta", "calgary-digital-marketing-agency"]
 
 DEFAULT_STEPS = [
@@ -635,10 +734,9 @@ def header():
   <div class="wrap header-inner">
     <a href="/" class="brand" aria-label="Market Studio home"><img src="/assets/brand/market-studio-logo-color.svg" alt="market studio." width="230" height="28"></a>
     <nav class="nav" id="nav" aria-label="Main">
-      <a href="/ai-business-automation/">AI automation</a>
-      <a href="/ai-creative-production/">AI creative</a>
-      <a href="/ai-product-photography/">Product photos</a>
-      <a href="/#marketing">Marketing</a>
+      <a href="/ai-business-automation/">AI integration</a>
+      <a href="/end-to-end-marketing/">Marketing</a>
+      <a href="/ai-agents-automation/">Agents &amp; bots</a>
       <a href="/#process">How we work</a>
       <a href="#contact" class="btn btn-small">Free consultation</a>
     </nav>
@@ -660,7 +758,7 @@ def footer(current=None):
   <div class="wrap footer-inner">
     <img src="/assets/brand/market-studio-logo-white.svg" alt="market studio." class="footer-logo" width="214" height="26" loading="lazy">
     <nav class="footer-nav" aria-label="Footer">
-      <a href="/#ai-native">AI-native</a><a href="/#studios">What we do</a><a href="/#services">Services</a><a href="/#ai-department">AI department</a><a href="/#ai-search">AI search</a><a href="/#regions">Where we work</a><a href="/#why">Why us</a><a href="/#who">Who we help</a><a href="/#process">How we work</a><a href="/#faq">FAQ</a><a href="#contact">Contact</a><a href="/privacy.html">Privacy</a>
+      <a href="/#focus">What we do</a><a href="/#services">Services</a><a href="/#ai-integration">AI integration</a><a href="/#marketing">Marketing</a><a href="/#agents">Agents &amp; automation</a><a href="/#regions">Where we work</a><a href="/#why">Why us</a><a href="/#who">Who we help</a><a href="/#process">How we work</a><a href="/#faq">FAQ</a><a href="#contact">Contact</a><a href="/privacy.html">Privacy</a>
     </nav>
     <a class="social" href="https://www.instagram.com/marketstudiogroup/" target="_blank" rel="noopener" aria-label="Market Studio on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@marketstudiogroup</a>
     {footer_services(current)}
@@ -725,7 +823,8 @@ def schema(p):
                    "addressRegion": "AB", "postalCode": "T2M 0K3", "addressCountry": "CA"}},
       {"@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
-        {"@type": "ListItem", "position": 2, "name": p["nav"], "item": url}]},
+        *([{"@type": "ListItem", "position": 2, "name": BY_SLUG[p["parent"]]["nav"], "item": f"{SITE}/{p['parent']}/"}] if p.get("parent") else []),
+        {"@type": "ListItem", "position": 3 if p.get("parent") else 2, "name": p["nav"], "item": url}]},
       {"@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p["faqs"]]},
     ]
@@ -890,6 +989,32 @@ def monthly_section(p):
 """
 
 
+def crumb_parent(p):
+    if not p.get("parent"):
+        return ""
+    par = BY_SLUG[p["parent"]]
+    return f'<a href="/{par["slug"]}/">{e(par["nav"])}</a><span aria-hidden="true">/</span>'
+
+
+def hub_section(p):
+    if not p.get("hub"):
+        return ""
+    links = "\n".join(f"""        <a class="rel" href="/{r}/"><span class="rel-k">{e(BY_SLUG[r]['eyebrow'])}</span><span class="rel-t">{e(BY_SLUG[r]['h1'])}</span></a>""" for r in p["hub"])
+    return f"""  <section class="section section-mist section-tight">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Marketing services</p>
+        <h2>{e(p.get('hub_h2', 'Explore each service'))}<span class="sq" aria-hidden="true"></span></h2>
+      </div>
+      <div class="rels">
+{links}
+      </div>
+    </div>
+  </section>
+
+"""
+
+
 def page(p):
     url = f"{SITE}/{p['slug']}/"
     inc = "\n".join(f"""        <li class="inc"><h3>{e(t)}</h3><p>{e(d)}</p></li>""" for t, d in p["included"])
@@ -928,7 +1053,7 @@ def page(p):
 <main id="top">
   <section class="page-hero{' page-hero-media' if p.get('hero_clip') else ''}">
     <div class="wrap">
-{'      <div class="hero-text">' + chr(10) if p.get('hero_clip') else ''}      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">{e(p['nav'])}</span></nav>
+{'      <div class="hero-text">' + chr(10) if p.get('hero_clip') else ''}      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span>{crumb_parent(p)}<span aria-current="page">{e(p['nav'])}</span></nav>
       <p class="eyebrow">{e(p['eyebrow'])}</p>
       <h1>{e(p['h1'])}<span class="sq" aria-hidden="true"></span></h1>
       <p class="lede">{e(p['lede'])}</p>
@@ -951,7 +1076,7 @@ def page(p):
     </div>
   </section>
 
-{monthly_section(p)}  <section class="section section-mist section-tight">
+{monthly_section(p)}{hub_section(p)}  <section class="section{'' if p.get('hub') else ' section-mist'} section-tight">
     <div class="wrap fit-inner">
       <div class="section-head">
         <p class="eyebrow">Fit</p>
@@ -1020,6 +1145,9 @@ def sitemap():
 
 
 if __name__ == "__main__":
+    for p in PAGES:
+        assert p["form"] in FORM_OPTIONS, (p["slug"], p["form"])
+        assert all(r in BY_SLUG for r in p["related"] + p.get("hub", []) + ([p["parent"]] if p.get("parent") else [])), p["slug"]
     for p in PAGES:
         os.makedirs(p["slug"], exist_ok=True)
         with open(os.path.join(p["slug"], "index.html"), "w") as f:
