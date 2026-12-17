@@ -1151,7 +1151,7 @@ def agent_sections(p):
     </div>
   </section>
 
-  <section class="section section-mist section-tight" id="how">
+  <section class="section section-tight" id="how">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">How it works</p>
@@ -1167,6 +1167,52 @@ def agent_sections(p):
 
 """
 
+
+SPEED_ROWS = [("Priya", "Bathroom", "Warm", "Follow-up day 3"), ("Marc", "Basement", "Hot", "Booked Fri 9:00 am"), ("Dana", "Kitchen", "Cold", "Nurture list")]
+
+
+def speed_section(p):
+    if not p.get("agent_demo"):
+        return ""
+    rows = "".join(f'<li><span class="sl-who">{e(n)}<small>{e(s)}</small></span><span class="sl-tag sl-{t.lower()}">{e(t)}</span><span class="sl-st">{e(st)}</span></li>' for n, s, t, st in SPEED_ROWS)
+    return f"""  <section class="section section-mist section-tight" id="speed-to-lead">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Speed to lead</p>
+        <h2>Every new lead gets a text in seconds<span class="sq" aria-hidden="true"></span></h2>
+      </div>
+      <div class="sl" id="speedDemo">
+        <div class="sl-col">
+          <p class="sl-k"><span>1</span>Lead comes in</p>
+          <form class="sl-card sl-form" id="slForm" autocomplete="off">
+            <p class="sl-biz">Ridgeline Renovations<small>Free estimate</small></p>
+            <label>First name<input id="slName" type="text" maxlength="20" value="Sam"></label>
+            <label>Project<select id="slProj"><option>Kitchen</option><option>Bathroom</option><option>Basement</option></select></label>
+            <button class="btn btn-mint" type="submit">Request estimate</button>
+          </form>
+        </div>
+        <div class="sl-col">
+          <p class="sl-k"><span>2</span>AI texts and qualifies</p>
+          <div class="sl-phone">
+            <div class="sl-phone-top"><span class="sl-avatar" aria-hidden="true">R</span><p>Ridgeline Renovations<small id="slTimer">Waiting for a lead</small></p></div>
+            <div class="sl-sms" id="slSms" aria-live="polite"><p class="sl-empty">Fill in the form to start.</p></div>
+            <div class="sl-opts" id="slOpts"></div>
+          </div>
+        </div>
+        <div class="sl-col">
+          <p class="sl-k"><span>3</span>Owner sees it all</p>
+          <div class="sl-card sl-dash">
+            <p class="sl-alert" id="slAlert" hidden></p>
+            <p class="sl-dash-h">New leads<small>Today</small></p>
+            <ul class="sl-rows" id="slRows">{rows}</ul>
+          </div>
+        </div>
+      </div>
+      <p class="samples-note">Try it. Scripted demo for a fictional business. Nothing is sent.</p>
+    </div>
+  </section>
+
+"""
 
 DAY_BEFORE = [("Inbox", "148 unread"), ("Orders", "Copied into a spreadsheet by hand"), ("Invoices", "6 unpaid, chased one by one"),
               ("Calls", "4 missed after hours"), ("Report", "Friday afternoon, from scratch")]
@@ -1362,7 +1408,7 @@ def page(p):
 {'      </div>' + chr(10) if p.get('hero_clip') or p.get('agent_demo') else ''}{hero_media(p)}{chat_demo(p)}    </div>
   </section>
 
-{work_section(p)}{agent_sections(p)}{integration_sections(p)}{samples_section(p)}{demos_section(p)}{local_section(p)}{'' if p.get('agent_demo') or p.get('integration_demo') else included_block}{monthly_section(p)}{hub_section(p)}  <section class="section section-tight" id="faq">
+{work_section(p)}{agent_sections(p)}{speed_section(p)}{integration_sections(p)}{samples_section(p)}{demos_section(p)}{local_section(p)}{'' if p.get('agent_demo') or p.get('integration_demo') else included_block}{monthly_section(p)}{hub_section(p)}  <section class="section section-tight" id="faq">
     <div class="wrap faq-inner">
       <div class="section-head">
         <p class="eyebrow">Questions</p>
@@ -1392,7 +1438,7 @@ def page(p):
 {footer(p['slug'])}
 
 <script src="/script.js" defer></script>
-{'<script src="/assets/agent-demo.js" defer></script>' + chr(10) if p.get('agent_demo') else ''}{'<script src="/assets/ai-integration.js" defer></script>' + chr(10) if p.get('integration_demo') else ''}</body>
+{'<script src="/assets/agent-demo.js" defer></script>' + chr(10) + '<script src="/assets/speed-to-lead.js" defer></script>' + chr(10) if p.get('agent_demo') else ''}{'<script src="/assets/ai-integration.js" defer></script>' + chr(10) if p.get('integration_demo') else ''}</body>
 </html>
 """
 
