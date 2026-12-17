@@ -408,6 +408,7 @@ PAGES = [
       ("Websites and landing pages", "Fast, mobile-friendly websites and landing pages built for search and conversions."),
       ("Analytics and reporting", "Conversion tracking on every channel and a monthly report on what is working and what changes next."),
     ],
+    work=True,
     hub_h2="Explore each part",
     hub=["ai-creative-production", "ai-product-photography", "meta-ads-agency", "google-ads-agency", "seo-calgary",
          "ai-search-optimization", "social-media-marketing", "web-design-calgary"],
@@ -986,6 +987,99 @@ def demos_section(p):
 """
 
 
+def ls_video(key, label, cap=None):
+    fc = f'<figcaption><span class="sample-cat">{e(cap)}</span></figcaption>' if cap else ""
+    return (f'<figure class="ls"><video class="lazy-clip" muted loop playsinline preload="none" poster="/assets/creative/lifestyle-{key}-poster.webp" '
+            f'data-src="/assets/creative/lifestyle-{key}.mp4" width="576" height="720" aria-label="{e(label)}"></video>{fc}</figure>')
+
+
+def photo_tile(key, alt, cap=None):
+    fc = f'<figcaption><span class="sample-cat">{e(cap)}</span></figcaption>' if cap else ""
+    return f'<figure class="sample">{sample_pic(key, "", alt)}{fc}</figure>'
+
+
+def variant_tile(v, cap=True):
+    fc = f'<figcaption><span class="sample-cat">{e(v["size"])}</span></figcaption>' if cap else ""
+    return (f'<figure class="variant"><picture><source type="image/webp" srcset="/assets/creative/{v["key"]}.webp">'
+            f'<img src="/assets/creative/{v["key"]}.jpg" alt="{e(v["alt"])}" width="{v["w"]}" height="{v["h"]}" loading="lazy" decoding="async"></picture>{fc}</figure>')
+
+
+def work_section(p):
+    """Gallery of demo work for the marketing hub page."""
+    if not p.get("work"):
+        return ""
+    ls = "\n        ".join(ls_video(c["key"], c["label"], c["cat"]) for c in CREATIVE_LIFESTYLE)
+    photos = "\n        ".join(photo_tile(x["key"], x["alt"], x["cat"]) for x in SAMPLES)
+    variants = "\n        ".join(variant_tile(v) for v in CREATIVE_VARIANTS)
+    reels = "\n".join(f"""        <figure class="reel">
+          <video class="lazy-clip" muted loop playsinline controls preload="none" poster="/assets/creative/{r['key']}-poster.webp" data-src="/assets/creative/{r['key']}.mp4" width="540" height="960" aria-label="Demo video: {e(r['name'])}"></video>
+          <figcaption><span class="sample-cat">{e(r['cat'])}</span></figcaption>
+        </figure>""" for r in CREATIVE_REELS)
+    return f"""  <section class="section section-tight samples-sec" id="work">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Our work</p>
+        <h2>See what we make<span class="sq" aria-hidden="true"></span></h2>
+      </div>
+      <div class="lifestyle">
+        {ls}
+      </div>
+      <div class="clips-head">
+        <h3>Product photography</h3>
+        <p><a href="/ai-product-photography/">More product photos</a></p>
+      </div>
+      <div class="work-photos">
+        {photos}
+      </div>
+      <div class="clips-head">
+        <h3>Ad variations</h3>
+        <p><a href="/ai-creative-production/">More creative</a></p>
+      </div>
+      <div class="variants">
+        {variants}
+      </div>
+      <div class="clips-head">
+        <h3>Reels and motion graphics</h3>
+      </div>
+      <div class="reels">
+{reels}
+      </div>
+      <p class="samples-note">Demo work by Market Studio for fictional brands, not client work.</p>
+    </div>
+  </section>
+
+"""
+
+
+def home_work_section():
+    """Visual strip for the home page (pasted into index.html between WORK markers)."""
+    v = {x["key"]: x for x in CREATIVE_VARIANTS}
+    sm = {x["key"]: x for x in SAMPLES}
+    lsm = {x["key"]: x for x in CREATIVE_LIFESTYLE}
+    tiles = [ls_video("coffee", lsm["coffee"]["label"]), photo_tile("necklace", sm["necklace"]["alt"]),
+             variant_tile(v["serum-ad-4x5"], cap=False), ls_video("runner", lsm["runner"]["label"]),
+             photo_tile("armchair", sm["armchair"]["alt"]), ls_video("burger", lsm["burger"]["label"]),
+             photo_tile("jam", sm["jam"]["alt"]), ls_video("salon", lsm["salon"]["label"])]
+    body = "\n        ".join(tiles)
+    return f"""  <!-- WORK -->
+  <section class="section section-tight" id="work">
+    <div class="wrap">
+      <div class="section-head section-head-split">
+        <p class="eyebrow">Our work</p>
+        <h2>Made by Market Studio<span class="sq" aria-hidden="true"></span></h2>
+        <p class="section-sub"><a href="/end-to-end-marketing/#work" class="btn btn-ghost">See more work</a></p>
+      </div>
+      <div class="work-grid">
+        {body}
+      </div>
+      <p class="samples-note">Demo work for fictional brands.</p>
+    </div>
+  </section>
+  <!-- /WORK -->
+
+"""
+
+
 def monthly_section(p):
     items = p.get("monthly")
     if not items:
@@ -1084,7 +1178,7 @@ def page(p):
 {'      </div>' + chr(10) if p.get('hero_clip') else ''}{hero_media(p)}    </div>
   </section>
 
-{samples_section(p)}{demos_section(p)}{local_section(p)}  <section class="section section-tight">
+{work_section(p)}{samples_section(p)}{demos_section(p)}{local_section(p)}  <section class="section section-tight">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">What's included</p>
@@ -1147,4 +1241,10 @@ if __name__ == "__main__":
             f.write(page(p))
     with open("sitemap.xml", "w") as f:
         f.write(sitemap())
+    # Home page visual strip
+    with open("index.html") as f:
+        home = f.read()
+    a, b = home.index("  <!-- WORK -->"), home.index("  <!-- /WORK -->\n\n") + len("  <!-- /WORK -->\n\n")
+    with open("index.html", "w") as f:
+        f.write(home[:a] + home_work_section() + home[b:])
     print("built", len(PAGES), "pages + sitemap.xml")
